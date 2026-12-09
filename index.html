@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EngUz - Inglizcha O'zbekcha Lug'at</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#edf3ff;
+  color:#172554;
+}
+header {
+  background:linear-gradient(135deg,#1459dc,#7138c9);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+}
+header h1 {font-size:40px;margin:5px;}
+main {
+  max-width:650px;
+  margin:25px auto;
+  padding:18px;
+}
+input {
+  width:100%;
+  padding:16px;
+  border:2px solid #b7c9f5;
+  border-radius:12px;
+  font-size:17px;
+}
+.card {
+  background:white;
+  padding:22px;
+  margin-top:18px;
+  border-radius:16px;
+  box-shadow:0 5px 18px #0001;
+}
+button {
+  background:#2459dc;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:13px;
+  margin:5px;
+  cursor:pointer;
+}
+#result {font-size:21px;line-height:1.8;}
+footer {text-align:center;padding:20px;color:#64748b;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📘 EngUz</h1>
+<p>English 🇬🇧 — Uzbek 🇺🇿 Dictionary</p>
+<p>50 000 ta so‘zli lug‘at loyihasi</p>
+</header>
+
+<main>
+<h2>🔎 Lug‘atdan qidirish</h2>
+<input id="search" placeholder="So‘z yozing..." oninput="findWord()">
+
+<div class="card">
+<div id="result">Lug‘atdan so‘z qidiring!</div>
+<button onclick="speak()">🔊 Talaffuz</button>
+<button onclick="saveWord()">⭐ Saqlash</button>
+</div>
+
+<div class="card">
+<h3>⭐ Sevimli so‘zlar</h3>
+<div id="favorites">Hozircha so‘z yo‘q.</div>
+</div>
+</main>
+
+<footer>© 2026 EngUz Dictionary</footer>
+
+<script>
+let words = {};
+let current = "";
+
+fetch("./words.json")
+.then(response => {
+  if (!response.ok) throw new Error("Lug‘at topilmadi");
+  return response.json();
+})
+.then(data => {
+  words = data;
+  document.getElementById("result").textContent =
+    "Lug‘at tayyor! " + Object.keys(words).length + " ta so‘z yuklandi.";
+})
+.catch(() => {
+  document.getElementById("result").textContent =
+    "Lug‘at yuklanmadi. words.json faylini tekshiring.";
+});
+
+function findWord() {
+  current = document.getElementById("search").value.trim().toLowerCase();
+  const result = document.getElementById("result");
+
+  if (!current) {
+    result.textContent = "So‘z yozing!";
+  } else if (words[current]) {
+    result.textContent = "🇬🇧 " + current + " — 🇺🇿 " + words[current];
+  } else {
+    result.textContent = "So‘z topilmadi.";
+  }
+}
+
+function speak() {
+  if (!words[current]) return;
+  let speech = new SpeechSynthesisUtterance(current);
+  speech.lang = "en-US";
+  speechSynthesis.speak(speech);
+}
+
+let favorites = [];
+
+function saveWord() {
+  if (!words[current]) return;
+  if (!favorites.includes(current)) favorites.push(current);
+  document.getElementById("favorites").textContent =
+    favorites.map(w => w + " — " + words[w]).join(" | ");
+}
+</script>
+
+</body>
+</html>
