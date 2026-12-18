@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>EngUz — Ingliz tili va Shaxsiy Lug‘at</title>
+  <title>EngUz — Ingliz tili va Ovozli Lug‘at</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-2: #eef2f6;
+      --surface-2: #e2e8f0;
+      --surface-3: #f8fafc;
       --text: #0f172a;
       --text-muted: #64748b;
       --primary: #2563eb;
@@ -24,21 +25,22 @@
       --pro: #7c3aed;
       --pro-grad: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
       --border: #e2e8f0;
-      --radius: 16px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --radius: 18px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #131c31;
+      --bg: #070d19;
+      --surface: #11192c;
       --surface-2: #1e293b;
+      --surface-3: #0f172a;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --primary: #3b82f6;
       --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.15);
+      --primary-soft: rgba(59, 130, 246, 0.16);
       --border: #1e293b;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
     }
 
     * {
@@ -55,7 +57,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
       transition: background 0.25s, color 0.25s;
     }
 
@@ -77,17 +79,18 @@
       visibility: hidden;
     }
     .splash-logo {
-      font-size: 42px;
+      font-size: 46px;
       font-weight: 800;
-      letter-spacing: -1px;
-      margin-bottom: 8px;
+      letter-spacing: -1.5px;
+      margin-bottom: 6px;
     }
     .splash-sub {
-      font-size: 16px;
-      opacity: 0.9;
+      font-size: 15px;
+      opacity: 0.92;
+      font-weight: 500;
     }
 
-    /* Top Header */
+    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -98,53 +101,67 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.6px;
     }
     .brand-badge {
       background: var(--pro-grad);
       color: #fff;
-      font-size: 11px;
-      padding: 2px 7px;
+      font-size: 10px;
+      padding: 3px 8px;
       border-radius: 99px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.5px;
     }
     .stats-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .stat-pill {
       display: flex;
       align-items: center;
       gap: 4px;
-      background: var(--surface-2);
-      padding: 6px 10px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
       border-radius: 99px;
       font-size: 13px;
       font-weight: 700;
     }
     .icon-btn {
-      background: var(--surface-2);
-      border: none;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
       color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
       cursor: pointer;
       font-size: 16px;
+      transition: transform 0.12s, background 0.2s;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.speaking {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      animation: pulse 0.9s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
     }
 
-    /* Container */
+    /* Main Container */
     main {
       width: 100%;
       max-width: 680px;
@@ -156,15 +173,13 @@
       display: none;
       animation: fadeIn 0.25s ease;
     }
-    .screen.active {
-      display: block;
-    }
+    .screen.active { display: block; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Components */
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -178,17 +193,8 @@
       color: #fff;
       border: none;
     }
-    .hero-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .hero-desc {
-      font-size: 14px;
-      opacity: 0.92;
-      margin-bottom: 14px;
-      line-height: 1.5;
-    }
+    .hero-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .hero-desc { font-size: 14px; opacity: 0.92; margin-bottom: 14px; line-height: 1.5; }
     .progress-bar {
       width: 100%;
       height: 8px;
@@ -201,16 +207,45 @@
       height: 100%;
       background: #fff;
       border-radius: 99px;
-      transition: width 0.3s;
+      transition: width 0.35s ease;
     }
 
     .section-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       margin: 18px 0 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+
+    /* Emotion Selector */
+    .emotion-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .emotion-btn {
+      background: var(--surface-3);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.18s;
+    }
+    .emotion-btn .em-emoji { font-size: 22px; }
+    .emotion-btn .em-label { font-size: 11px; font-weight: 700; }
+    .emotion-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transform: translateY(-2px);
     }
 
     /* Buttons */
@@ -220,7 +255,7 @@
       justify-content: center;
       gap: 8px;
       border: none;
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 12px 18px;
       font-size: 14px;
       font-weight: 700;
@@ -230,8 +265,7 @@
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-white { background: #fff; color: #1e293b; }
+    .btn-white { background: #fff; color: #0f172a; }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
     .btn-pro { background: var(--pro-grad); color: #fff; }
     .btn-outline {
@@ -240,7 +274,7 @@
       color: var(--text);
     }
 
-    /* Lesson Grid */
+    /* Lessons */
     .lesson-item {
       display: flex;
       align-items: center;
@@ -249,38 +283,33 @@
       padding: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       margin-bottom: 10px;
       cursor: pointer;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, transform 0.15s;
     }
-    .lesson-item:hover { border-color: var(--primary); }
+    .lesson-item:hover { border-color: var(--primary); transform: translateY(-1px); }
     .lesson-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       background: var(--primary-soft);
       color: var(--primary);
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-size: 22px;
       flex-shrink: 0;
     }
     .lesson-info { flex: 1; }
     .lesson-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
     .lesson-meta { font-size: 12px; color: var(--text-muted); }
 
-    /* Search & Inputs */
-    .input-group {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    /* Inputs & Word Cards */
     input[type="text"] {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-size: 14px;
@@ -288,33 +317,28 @@
     }
     input[type="text"]:focus { border-color: var(--primary); }
 
-    /* Word Card */
     .word-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 14px;
-      border-radius: 14px;
+      border-radius: 15px;
       background: var(--surface);
       border: 1px solid var(--border);
       margin-bottom: 10px;
       gap: 10px;
     }
-    .word-en { font-size: 16px; font-weight: 700; color: var(--text); }
+    .word-en { font-size: 16px; font-weight: 700; }
     .word-uz { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
     .word-ex { font-size: 12px; color: var(--primary); margin-top: 4px; font-style: italic; }
-    .word-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .word-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
     /* Flashcard */
     .flashcard {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 20px;
-      min-height: 210px;
+      min-height: 200px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -336,7 +360,7 @@
       width: 100%;
       text-align: left;
       padding: 14px 16px;
-      border-radius: 12px;
+      border-radius: 13px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -350,11 +374,11 @@
     .quiz-option.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
     .quiz-option.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.1); color: var(--danger); }
 
-    /* Pro Pricing */
+    /* Pro Plans */
     .plan-card {
       border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 18px;
       margin-bottom: 12px;
       background: var(--surface);
       position: relative;
@@ -374,11 +398,7 @@
       padding: 3px 10px;
       border-radius: 99px;
     }
-    .plan-price {
-      font-size: 24px;
-      font-weight: 800;
-      margin: 6px 0;
-    }
+    .plan-price { font-size: 24px; font-weight: 800; margin: 6px 0; }
     .plan-list {
       list-style: none;
       margin: 10px 0 14px;
@@ -388,7 +408,7 @@
       gap: 6px;
     }
 
-    /* Bottom Navigation */
+    /* Bottom Nav */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -398,7 +418,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px 12px;
+      padding: 8px 6px 14px;
       z-index: 100;
     }
     .nav-btn {
@@ -421,12 +441,12 @@
     /* Toast */
     #toast {
       position: fixed;
-      bottom: 90px;
+      bottom: 96px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #0f172a;
       color: #fff;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 99px;
       font-size: 13px;
       font-weight: 600;
@@ -435,11 +455,9 @@
       transition: all 0.25s;
       z-index: 1000;
       white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
     }
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -447,7 +465,7 @@
   <!-- Splash Screen -->
   <div id="splash">
     <div class="splash-logo">EngUz</div>
-    <div class="splash-sub">Ingliz tilini tez va tizimli o‘rganing</div>
+    <div class="splash-sub">Emotsiyali ovoz • Aqlli lug‘at • Testlar</div>
   </div>
 
   <!-- Header -->
@@ -464,14 +482,39 @@
   </header>
 
   <main>
-    <!-- 1. ASOSIY EKRAN (DARSLAR) -->
+    <!-- 1. ASOSIY EKRAN -->
     <section id="screen-home" class="screen active">
       <div class="card hero-card">
         <div class="hero-title">Salom! Bugungi maqsad tayyor</div>
-        <div class="hero-desc">Streak’ni uzmaslik uchun kamida 1 ta mini-test ishlang yoki 5 ta yangi so‘z yodlang.</div>
-        <div class="progress-bar"><div class="progress-fill" id="dailyProgressFill" style="width: 20%;"></div></div>
-        <div style="font-size:12px; opacity:0.9; margin-bottom:12px;" id="dailyProgressText">Kunlik progress: 0 / 50 XP</div>
+        <div class="hero-desc">Streak’ni uzmaslik uchun kamida 1 ta mini-test ishlang yoki yangi so‘zlarni ovozli mashq qiling.</div>
+        <div class="progress-bar"><div class="progress-fill" id="dailyProgressFill" style="width: 10%;"></div></div>
+        <div style="font-size:12px; opacity:0.92; margin-bottom:14px;" id="dailyProgressText">Kunlik progress: 0 / 50 XP</div>
         <button class="btn btn-white" onclick="startQuiz()">▶ 2 daqiqalik Mini-test boshlash</button>
+      </div>
+
+      <!-- Ovoz Emotsiyasi Paneli -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:700; font-size:14px;">Ovoz emotsiyasi (Talaffuz uslubi)</div>
+            <div style="font-size:12px; color:var(--text-muted);" id="emotionDesc">Tabiiy va aniq talaffuz</div>
+          </div>
+          <button class="btn btn-soft" style="width:auto; padding:6px 12px; font-size:12px;" onclick="testEmotionVoice()">🔊 Sinab ko‘rish</button>
+        </div>
+        <div class="emotion-grid" id="emotionGrid">
+          <button class="emotion-btn active" data-em="normal" onclick="setEmotion('normal')">
+            <span class="em-emoji">😊</span><span class="em-label">Normal</span>
+          </button>
+          <button class="emotion-btn" data-em="happy" onclick="setEmotion('happy')">
+            <span class="em-emoji">🤩</span><span class="em-label">Quvnoq</span>
+          </button>
+          <button class="emotion-btn" data-em="serious" onclick="setEmotion('serious')">
+            <span class="em-emoji">😎</span><span class="em-label">Jiddiy</span>
+          </button>
+          <button class="emotion-btn" data-em="calm" onclick="setEmotion('calm')">
+            <span class="em-emoji">😌</span><span class="em-label">Mehribon</span>
+          </button>
+        </div>
       </div>
 
       <div class="section-title">
@@ -489,14 +532,14 @@
       </div>
     </section>
 
-    <!-- 2. LUG'AT VA SHAXSIY SO'ZLAR -->
+    <!-- 2. LUG'AT VA FLASHCARD -->
     <section id="screen-dict" class="screen">
       <div class="section-title" style="margin-top:0;">
         <span>Lug‘at va Ovozli Talaffuz</span>
         <button class="btn btn-soft" style="width:auto; padding:6px 12px; font-size:12px;" id="toggleSavedBtn" onclick="toggleSavedFilter()">⭐ Saqlanganlar (<span id="savedCount">0</span>)</button>
       </div>
 
-      <div class="input-group">
+      <div style="margin-bottom:12px;">
         <input type="text" id="searchInput" placeholder="So‘z qidiring (inglizcha yoki o‘zbekcha)..." oninput="renderDictionary()" />
       </div>
 
@@ -510,7 +553,7 @@
         <button class="btn btn-primary" style="padding:10px;" onclick="addCustomWord()">Lug‘atga saqlash</button>
       </div>
 
-      <!-- Flashcard Rejimi -->
+      <!-- Flashcard -->
       <div class="section-title">
         <span>Flashcard (Kartochka) mashqi</span>
         <button class="btn btn-outline" style="width:auto; padding:5px 10px; font-size:12px;" onclick="nextFlashcard()">Keyingi →</button>
@@ -518,97 +561,17 @@
       <div class="flashcard" id="flashcard" onclick="flipFlashcard()">
         <div class="fc-word" id="fcFront">Tap to start</div>
         <div class="fc-hint" id="fcBack">Tarjimasini ko‘rish uchun bosing</div>
-        <button class="icon-btn" style="margin-top:12px;" onclick="event.stopPropagation(); speakCurrentFlashcard();" title="Talaffuzini eshitish">🔊</button>
+        <button class="icon-btn" style="margin-top:14px;" onclick="event.stopPropagation(); speakCurrentFlashcard(this);" title="Talaffuzini eshitish">🔊</button>
       </div>
 
       <div id="dictList"></div>
     </section>
 
-    <!-- 3. QUIZ EKRANI -->
+    <!-- 3. QUIZ -->
     <section id="screen-quiz" class="screen">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <button class="btn btn-outline" style="width:auto; padding:6px 12px;" onclick="switchScreen('home')">← Chiqish</button>
         <div style="font-weight:700; font-size:14px;" id="quizCounter">Savol 1 / 5</div>
       </div>
       <div class="card">
-        <div style="font-size:12px; color:var(--primary); font-weight:700; margin-bottom:6px;">To‘g‘ri tarjimasini toping</div>
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
-          <div style="font-size:26px; font-weight:800;" id="quizQuestionWord">Success</div>
-          <button class="icon-btn" onclick="speakWord(document.getElementById('quizQuestionWord').textContent)">🔊</button>
-        </div>
-        <div id="quizOptions"></div>
-      </div>
-    </section>
-
-    <!-- 4. ENGUZ PRO -->
-    <section id="screen-pro" class="screen">
-      <div class="card hero-card">
-        <div class="hero-title">EngUz Pro’ga o‘ting 👑</div>
-        <div class="hero-desc">Reklamasiz, to‘liq oflayn va IELTS/CEFR sinov testlari bilan ingliz tilini 2 barobar tezroq o‘rganing.</div>
-      </div>
-
-      <div class="plan-card">
-        <div style="font-weight:700; font-size:15px;">Oylik Tarif</div>
-        <div class="plan-price">19 000 so‘m <span style="font-size:13px; color:var(--text-muted); font-weight:500;">/ oy</span></div>
-        <ul class="plan-list">
-          <li>✓ Reklamalarni butunlay o‘chirish</li>
-          <li>✓ Cheksiz jonlar (❤️) va xatolar ustida ishlash</li>
-          <li>✓ Shaxsiy lug‘atni oflayn saqlash</li>
-        </ul>
-        <button class="btn btn-soft" onclick="activatePro('Oylik')">Oylikni yoqish (Demo)</button>
-      </div>
-
-      <div class="plan-card popular">
-        <div class="plan-badge">Eng foydali • -40%</div>
-        <div style="font-weight:700; font-size:15px;">Yillik Tarif</div>
-        <div class="plan-price">139 000 so‘m <span style="font-size:13px; color:var(--text-muted); font-weight:500;">/ yil</span></div>
-        <ul class="plan-list">
-          <li>✓ Oylik tarifdagi hamma imkoniyatlar</li>
-          <li>✓ To‘liq IELTS & CEFR mock testlar</li>
-          <li>✓ Kurs yakunida rasmiy PDF sertifikat</li>
-          <li>✓ Yangi darslarga birinchi bo‘lib kirish</li>
-        </ul>
-        <button class="btn btn-pro" onclick="activatePro('Yillik')">EngUz Pro’ni faollashtirish</button>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">Monetizatsiya holati</div>
-        <div style="font-size:13px; color:var(--text-muted);" id="proStatusText">Siz hozir Bepul (Free) rejimdasiz.</div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-home" onclick="switchScreen('home')">
-      <span class="icon">🏠</span><span>Darslar</span>
-    </button>
-    <button class="nav-btn" id="nav-dict" onclick="switchScreen('dict')">
-      <span class="icon">📖</span><span>Lug‘at</span>
-    </button>
-    <button class="nav-btn" id="nav-quiz" onclick="startQuiz()">
-      <span class="icon">⚡</span><span>Mini-test</span>
-    </button>
-    <button class="nav-btn" id="nav-pro" onclick="switchScreen('pro')">
-      <span class="icon">👑</span><span>Pro</span>
-    </button>
-  </nav>
-
-  <div id="toast"></div>
-
-  <script>
-    // --- Boshlang'ich Ma'lumotlar ---
-    const DEFAULT_WORDS = [
-      { id: 1, en: "Achieve", uz: "Erishmoq", ex: "You can achieve your goals with daily practice.", saved: false },
-      { id: 2, en: "Confidence", uz: "O‘ziga ishonch", ex: "Speaking every day builds confidence.", saved: true },
-      { id: 3, en: "Improve", uz: "Yaxshilamoq", ex: "Reading books will improve your vocabulary.", saved: false },
-      { id: 4, en: "Opportunity", uz: "Imkoniyat", ex: "Learning English opens every opportunity.", saved: false },
-      { id: 5, en: "Habit", uz: "Odat", ex: "Study for 10 minutes as a daily habit.", saved: true },
-      { id: 6, en: "Knowledge", uz: "Bilim", ex: "Knowledge is the best investment.", saved: false },
-      { id: 7, en: "Challenge", uz: "Qiyinchilik / Sinov", ex: "Accept the challenge and never give up.", saved: false },
-      { id: 8, en: "Success", uz: "Muvaffaqiyat", ex: "Consistency is the key to success.", saved: false }
-    ];
-
-    const LESSONS = [
-      { id: 1, icon: "👋", title: "Kundalik muomala", meta: "10 ta ibora • Boshlang‘ich", xp: 20 },
-      { id: 2, icon: "📚", title: "Maktab va Ta’lim", meta: "15 ta so‘z • O‘r
+        <div style="font-size:12px; color:var(--primary); font-weight:700; margin-bottom:6px;">To‘g‘ri tarjimasini
