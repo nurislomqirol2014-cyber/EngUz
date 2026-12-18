@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EngUz — Ingliz tilini oson o'rganing</title>
+  <title>EngUz — Ingliz tilini o'rganish</title>
   <style>
     :root {
-      --primary: #58cc02;
-      --primary-dark: #46a302;
+      --green: #58cc02;
+      --green-dark: #439f00;
       --blue: #1cb0f6;
-      --blue-dark: #1899d6;
-      --purple: #7c3aed;
-      --gold: #ffc800;
-      --bg: #f4f7fb;
+      --locked: #475569;
+      --locked-dark: #334155;
+      --gold: #f5b800;
+      --bg: #f6f7fb;
       --card: #ffffff;
+      --line: #e5e7eb;
       --text: #1f2937;
       --muted: #6b7280;
-      --border: #e5e7eb;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,193 +27,207 @@
       min-height: 100vh;
     }
 
-    /* OLDINGI YUMSHOQ SPLASH SCREEN */
-    #splash {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #2563eb, #6366f1);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      transition: opacity 0.4s ease;
-    }
-    #splash.hide { opacity: 0; pointer-events: none; }
-    #splash h1 { font-size: 46px; font-weight: 900; letter-spacing: -1px; margin-bottom: 8px; }
-    #splash p { font-size: 15px; opacity: 0.92; }
-
-    /* TOP & BOTTOM OWL BARS */
-    .edge-owl-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 8px 16px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .bottom-owl-bar {
-      margin-top: 24px;
-      border-top: 1px solid var(--border);
-      border-bottom: none;
-      padding: 14px 16px;
-      color: var(--muted);
-    }
-    .edge-owl { width: 40px; height: 40px; object-fit: contain; }
-
-    /* LAYOUT */
-    .app-shell {
-      max-width: 1220px;
-      margin: 18px auto;
-      padding: 0 14px;
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      min-height: 100vh;
       display: grid;
-      grid-template-columns: 220px 1fr 340px;
-      gap: 18px;
+      grid-template-columns: 230px 1fr 370px;
+      gap: 20px;
+      padding: 16px;
       align-items: start;
     }
 
-    .panel {
+    .card-panel {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
     }
 
-    /* LEFT SIDEBAR */
-    .sidebar { position: sticky; top: 16px; }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 22px;
-      font-weight: 900;
-      color: #2563eb;
-      margin-bottom: 18px;
+    /* CHAP MENYU */
+    .sidebar {
+      padding: 18px 14px;
+      position: sticky;
+      top: 16px;
     }
-    .nav-btn {
+    .flags {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 34px;
+      margin-bottom: 18px;
+      padding-left: 6px;
+    }
+    .flag {
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid #cbd5e1;
+      background: linear-gradient(to bottom, #0099b5 33%, #fff 33%, #fff 66%, #1eb53a 66%);
+    }
+    .nav-item {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       padding: 12px 14px;
-      border: 2px solid transparent;
+      margin-bottom: 6px;
       border-radius: 14px;
+      border: 1.5px solid transparent;
       background: transparent;
       color: var(--text);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      margin-bottom: 6px;
-      transition: 0.2s;
       text-align: left;
     }
-    .nav-btn:hover { background: #f3f4f6; }
-    .nav-btn.active {
-      background: #eff6ff;
+    .nav-item:hover { background: #f3f4f6; }
+    .nav-item.active {
+      background: #eef6ff;
       border-color: #93c5fd;
       color: #1d4ed8;
     }
-    .stats-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
+    .pro-badge-box {
+      margin-top: 26px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 12px;
       font-weight: 800;
-    }
-    .stat-pill {
-      flex: 1;
       text-align: center;
-      padding: 6px 4px;
-      border-radius: 10px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
     }
 
-    /* CENTER PATH */
-    .center-area { min-height: 540px; }
-    .path-wrap {
+    /* O'RTA DARSLAR YO'LI */
+    .path-panel {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px 16px 48px;
+      min-height: 92vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
-      padding: 12px 0 28px;
+      gap: 26px;
     }
-    .lesson-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
-    .lesson-node {
-      width: 72px;
-      height: 72px;
+    .unit-title {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .stars {
+      font-size: 13px;
+      color: var(--gold);
+      text-align: center;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .connector {
+      width: 4px;
+      height: 22px;
+      border-left: 3px dashed #cbd5e1;
+      margin: 0 auto 6px;
+    }
+    .lesson-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+    }
+    .node {
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       border: none;
-      background: var(--primary);
-      box-shadow: 0 6px 0 var(--primary-dark);
+      background: var(--green);
+      box-shadow: 0 6px 0 var(--green-dark);
       color: #fff;
       font-size: 22px;
       font-weight: 900;
       cursor: pointer;
-      transition: transform 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .lesson-node:hover { transform: translateY(-2px); }
-    .lesson-node:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--primary-dark); }
-    .lesson-node.locked {
-      background: #4b5563;
-      box-shadow: 0 6px 0 #374151;
+    .node.locked {
+      background: var(--locked);
+      box-shadow: 0 6px 0 var(--locked-dark);
       cursor: not-allowed;
+      font-size: 20px;
     }
-    .lesson-label { text-align: center; font-size: 13px; font-weight: 700; color: #374151; margin-top: 6px; }
-    .stars { text-align: center; font-size: 14px; color: var(--gold); margin-bottom: 4px; }
-
-    .duo-owl-box { display: flex; flex-direction: column; align-items: center; }
-    .duo-speech {
-      background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 5px 10px;
+    .lesson-caption {
+      text-align: center;
       font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .owl-callout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .bubble {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 11px;
       font-weight: 800;
-      color: var(--text);
+      color: #111827;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
       margin-bottom: 4px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
       white-space: nowrap;
     }
-    .duo-owl {
-      width: 78px;
-      height: 78px;
+    .owl-img {
+      width: 74px;
+      height: 74px;
       object-fit: contain;
-      animation: bounce 2.2s infinite ease-in-out;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
     }
 
-    /* RIGHT DICTIONARY PANEL */
-    .right-panel { position: sticky; top: 16px; }
-    .dict-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .dict-owl { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
-    .search-input {
-      width: 100%;
-      padding: 10px 12px;
+    /* O'NG LUG'AT PANELI */
+    .dict-panel {
+      padding: 16px;
+      position: sticky;
+      top: 16px;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #7c8492;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      font-size: 14px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .search-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 13px;
       outline: none;
     }
-    .search-input:focus { border-color: var(--blue); background: #fff; }
-    .emotion-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .emo-btn {
-      flex: 1;
-      min-width: 70px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
+    .search-box input::placeholder { color: #e5e7eb; }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
       font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .sub-tabs span.active { color: var(--text); }
+
+    .words-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .word-tile {
+      border: 2px
