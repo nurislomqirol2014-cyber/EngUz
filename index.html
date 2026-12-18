@@ -318,6 +318,20 @@
           </div>
         </div>
 
+        <!-- All 50 Lessons Filter, Jump & Search Controls -->
+        <div class="mb-4 p-3 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="pathFilterAll" type="button" onclick="setPathFilter('all')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs shadow-[0_2px_0_#047857]">Barcha 50 dars</button>
+            <button id="pathFilterDone" type="button" onclick="setPathFilter('completed')" class="px-3 py-1.5 rounded-xl bg-white text-slate-700 border border-slate-300 font-extrabold text-xs hover:bg-slate-100">Tugallangan</button>
+            <button id="pathFilterCurrent" type="button" onclick="setPathFilter('current')" class="px-3 py-1.5 rounded-xl bg-white text-slate-700 border border-slate-300 font-extrabold text-xs hover:bg-slate-100">Faol sayohat</button>
+          </div>
+          <div class="flex items-center gap-1.5 flex-1 min-w-[210px] justify-end">
+            <input id="lessonJumpInput" type="number" min="1" max="50" placeholder="1-50" class="w-16 px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-bold" onkeydown="if(event.key==='Enter') jumpToLesson()" />
+            <button type="button" onclick="jumpToLesson()" class="px-2.5 py-1.5 rounded-xl bg-sky-500 text-white font-extrabold text-xs hover:bg-sky-600">O'tish</button>
+            <input id="lessonSearchInput" type="text" oninput="renderPath()" placeholder="Dars qidirish..." class="w-32 sm:w-36 px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-semibold" />
+          </div>
+        </div>
+
         <div id="zigzagPath" class="flex flex-col items-center gap-6 py-2 max-h-[780px] overflow-y-auto pr-1"></div>
       </section>
 
@@ -626,14 +640,28 @@
       journeyId: 1,
       unlockedLesson: 50,
       darkPath: false,
+      completedLessons: [],
+      lessonStars: {},
       customWords: []
     };
 
     let currentLessonId = 1;
     let dictPage = 0;
+    let pathFilterMode = 'all';
 
     function getAllWords() {
       return [...state.customWords, ...GENERATED_DICT_5000];
+    }
+
+    function getLessonVocabulary(lessonId) {
+      const safeId = Math.max(1, Math.min(TOTAL_LESSONS, Number(lessonId) || 1));
+      const all = getAllWords();
+      const sliceStart = ((safeId - 1) * 100) % all.length;
+      const bank = [];
+      for (let i = 0; i < 100; i++) {
+        bank.push(all[(sliceStart + i) % all.length]);
+      }
+      return bank;
     }
 
     function loadState() {
@@ -644,6 +672,9 @@
           state = {
             ...state,
             ...parsed,
+            unlockedLesson: TOTAL_LESSONS,
+            completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
+            lessonStars: parsed.lessonStars && typeof parsed.lessonStars === 'object' ? parsed.lessonStars : {},
             customWords: Array.isArray(parsed.customWords) ? parsed.customWords : []
           };
         }
@@ -659,68 +690,48 @@
         console.warn('LocalStorage save error:', err);
       }
     }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    function populateJourneySelect() {
+      const sel = document.getElementById('journeySelect');
+      if (!sel) return;
+      sel.innerHTML = JOURNEYS.map((j) =>
+        `<option value="${j.id}">${j.id}-Sayohat • ${j.id}-dars: ${j.title}</option>`
+      ).join('');
+      sel.value = String(state.journeyId);
     }
 
-    function speak(text) {
-      try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'en-US';
-        const cfg = EMOTIONS[state.emotion] || EMOTIONS.Normal;
-        utter.rate = cfg.rate;
-        utter.pitch = cfg.pitch;
-        window.speechSynthesis.speak(utter);
-      } catch (err) {
-        console.warn('Speech error:', err);
-      }
+    function setPathFilter(mode) {
+      pathFilterMode = mode;
+      const map = {
+        all: 'pathFilterAll',
+        completed: 'pathFilterDone',
+        current: 'pathFilterCurrent'
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const active = key === mode;
+        el.className = active
+          ? 'px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs shadow-[0_2px_0_#047857]'
+          : 'px-3 py-1.5 rounded-xl bg-white text-slate-700 border border-slate-300 font-extrabold text-xs hover:bg-slate-100';
+      });
+      renderPath();
     }
 
-    function updateHUD() {
-      document.getElementById('hudStreak').textContent = state.streak;
-      document.getElementById('hudXp').textContent = state.xp;
-      document.getElementById('hudHearts').textContent = state.hearts;
-      document.getElementById('quizHearts').textContent = state.hearts;
-      document.getElementById('profStreak').textContent = state.streak;
-      document.getElementById('profXp').textContent = state.xp;
-      document.getElementById('profHearts').textContent = state.hearts;
-    function applyPathTheme() {
-      document.body.classList.toggle('path-dark', Boolean(state.darkPath));
-      const icon = document.getElementById('themeIcon');
-      const label = document.getElementById('themeLabel');
-      if (icon && label) {
-        icon.textContent = state.darkPath ? '☀️' : '🌙';
-        label.textContent = state.darkPath ? "Kunduzgi yo'l rejimi" : "Tungi yo'l rejimi";
-      }
-    }
-
-    function togglePathTheme() {
-      state.darkPath = !state.darkPath;
-      saveState();
-      applyPathTheme();
-      showToast(state.darkPath ? "Tungi yo'l rejimi yoqildi" : "Kunduzgi yo'l rejimi yoqildi");
-    }
-
-    function getDuoOwlSvgMarkup() {
-      const tpl = document.getElementById('duoOwlTemplate');
-      if (!tpl) return '🦉';
-      const clone = tpl.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.classList.remove('hidden');
-      clone.classList.add('w-16', 'h-16', 'owl-float');
-      return clone.outerHTML;
+    function jumpToLesson() {
+      const input = document.getElementById('lessonJumpInput');
+      const target = Math.max(1, Math.min(TOTAL_LESSONS, Number(input?.value) || 1));
+      pathFilterMode = 'all';
+      selectJourney(target);
+      const nodeEl = document.getElementById(`lesson-node-${target}`);
+      if (nodeEl) nodeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`${target}-darsga o'tildi`);
     }
 
     function selectJourney(id) {
       state.journeyId = Math.max(1, Math.min(TOTAL_JOURNEYS, id));
       currentLessonId = state.journeyId;
+      const sel = document.getElementById('journeySelect');
+      if (sel) sel.value = String(state.journeyId);
       saveState();
       renderPath();
     }
@@ -732,25 +743,45 @@
       document.getElementById('journeyTitle').textContent = journey.title;
       currentLessonId = journey.lessonId;
 
+      const q = (document.getElementById('lessonSearchInput')?.value || '').trim().toLowerCase();
       const shifts = ['', '-translate-x-10', 'translate-x-6', '-translate-x-8', 'translate-x-4'];
       const container = document.getElementById('zigzagPath');
       const owlMarkup = getDuoOwlSvgMarkup();
 
-      container.innerHTML = LESSONS_50.map((meta, idx) => {
+      const visibleLessons = LESSONS_50.filter((meta) => {
+        const isDone = state.completedLessons.includes(meta.id);
+        const isCurrent = meta.id === state.journeyId;
+        if (pathFilterMode === 'completed' && !isDone) return false;
+        if (pathFilterMode === 'current' && !isCurrent) return false;
+        if (q) {
+          const matchText = `${meta.id}-dars ${meta.title}`.toLowerCase().includes(q);
+          if (!matchText) return false;
+        }
+        return true;
+      });
+
+      if (!visibleLessons.length) {
+        container.innerHTML = '<div class="text-center text-sm font-bold text-slate-500 py-10">Mos dars topilmadi.</div>';
+        return;
+      }
+
+      container.innerHTML = visibleLessons.map((meta, idx) => {
         const id = meta.id;
         const isCurrent = id === state.journeyId;
-        const isLocked = id > state.unlockedLesson;
-        const stars = id < state.journeyId ? '★★★' : isCurrent ? '★★☆' : '☆☆☆';
+        const isDone = state.completedLessons.includes(id);
+        const starCount = state.lessonStars[id] ?? (isDone ? 3 : isCurrent ? 2 : 0);
+        const stars = '★'.repeat(starCount) + '☆'.repeat(Math.max(0, 3 - starCount));
         return `
           <div id="lesson-node-${id}" class="relative flex flex-col items-center ${shifts[idx % shifts.length]}">
             <div class="text-amber-400 text-sm tracking-widest mb-1">${stars}</div>
             <div class="relative flex items-center gap-3">
               ${isCurrent ? `<span class="absolute -top-7 left-1/2 -translate-x-1/2 bg-white border-2 border-emerald-500 text-emerald-700 text-[11px] font-black uppercase px-3 py-0.5 rounded-full shadow-[0_2px_0_#10b981] whitespace-nowrap z-10">Boshlash</span>` : ''}
               <button
-                ${isLocked ? 'disabled' : `onclick="selectJourney(${id}); openQuizModal(${id})"`}
-                class="duo-node ${isCurrent ? 'current' : ''} ${isLocked ? 'locked' : ''}"
+                type="button"
+                onclick="selectJourney(${id}); openQuizModal(${id})"
+                class="duo-node ${isCurrent ? 'current' : ''}"
               >
-                ${isLocked ? '🔒' : id}
+                ${id}
               </button>
               ${isCurrent ? `
                 <div class="flex flex-col items-center -mr-2 select-none">
@@ -761,7 +792,7 @@
                 </div>
               ` : ''}
             </div>
-            <div class="text-xs font-bold text-slate-600 mt-2">${id}-dars • ${meta.title}</div>
+            <div class="text-xs font-bold text-slate-600 mt-2">${id}-dars • ${meta.title} ${isDone ? '✓' : ''}</div>
           </div>
         `;
       }).join('');
@@ -894,14 +925,14 @@
       quizChecked = false;
 
       const meta = LESSONS_50[(quizLessonId - 1) % TOTAL_LESSONS];
-      const pool = getAllWords();
+      const pool = getLessonVocabulary(quizLessonId);
       const seed = (quizLessonId * 37 + quizIndex * 13) % pool.length;
       quizTargetWord = pool[seed];
 
       const distractors = [
-        pool[(seed + 701) % pool.length].uz,
-        pool[(seed + 1903) % pool.length].uz,
-        pool[(seed + 3107) % pool.length].uz
+        pool[(seed + 17) % pool.length].uz,
+        pool[(seed + 43) % pool.length].uz,
+        pool[(seed + 79) % pool.length].uz
       ].filter(u => u !== quizTargetWord.uz);
 
       quizOptionsData = [quizTargetWord.uz, ...distractors.slice(0, 3)];
@@ -957,7 +988,12 @@
 
         if (picked === correct) {
           state.xp += 15;
-          state.unlockedLesson = Math.max(state.unlockedLesson, Math.min(TOTAL_LESSONS, quizLessonId + 1));
+          state.unlockedLesson = TOTAL_LESSONS;
+          if (!state.completedLessons.includes(quizLessonId)) {
+            state.completedLessons.push(quizLessonId);
+          }
+          const prevStars = state.lessonStars[quizLessonId] || 0;
+          state.lessonStars[quizLessonId] = Math.min(3, Math.max(prevStars, ((quizIndex % 3) + 1)));
           fb.className = 'text-center text-sm font-extrabold text-emerald-400 min-h-[24px]';
           fb.textContent = "To'g'ri! +15 XP";
         } else {
