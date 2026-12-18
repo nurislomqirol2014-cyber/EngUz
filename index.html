@@ -3,231 +3,650 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EngUz — Ingliz tilini o'rganish</title>
+  <title>EngUz — Interaktiv Ingliz Tili Ilovasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap');
+
     :root {
-      --green: #58cc02;
-      --green-dark: #439f00;
-      --blue: #1cb0f6;
-      --locked: #475569;
-      --locked-dark: #334155;
-      --gold: #f5b800;
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --line: #e5e7eb;
-      --text: #1f2937;
-      --muted: #6b7280;
+      --duo-green: #58cc02;
+      --duo-green-shadow: #46a302;
+      --duo-blue: #1cb0f6;
+      --duo-blue-shadow: #1899d6;
+      --duo-gold: #ffc800;
+      --duo-red: #ff4b4b;
+      --duo-gray: #e5e7eb;
+      --duo-gray-shadow: #cbd5e1;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f5f7fb;
+      color: #1f2937;
+      margin: 0;
+      overflow-x: hidden;
     }
 
-    .layout {
-      max-width: 1280px;
-      margin: 0 auto;
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 230px 1fr 370px;
-      gap: 20px;
-      padding: 16px;
-      align-items: start;
-    }
-
-    .card-panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
-    }
-
-    /* CHAP MENYU */
-    .sidebar {
-      padding: 18px 14px;
-      position: sticky;
-      top: 16px;
-    }
-    .flags {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      width: 34px;
-      margin-bottom: 18px;
-      padding-left: 6px;
-    }
-    .flag {
-      height: 14px;
-      border-radius: 3px;
-      border: 1px solid #cbd5e1;
-      background: linear-gradient(to bottom, #0099b5 33%, #fff 33%, #fff 66%, #1eb53a 66%);
-    }
-    .nav-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      margin-bottom: 6px;
-      border-radius: 14px;
-      border: 1.5px solid transparent;
-      background: transparent;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-    }
-    .nav-item:hover { background: #f3f4f6; }
-    .nav-item.active {
-      background: #eef6ff;
-      border-color: #93c5fd;
-      color: #1d4ed8;
-    }
-    .pro-badge-box {
-      margin-top: 26px;
-      padding: 12px;
-      border-radius: 14px;
-      background: #ede9fe;
-      color: #5b21b6;
-      font-size: 12px;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    /* O'RTA DARSLAR YO'LI */
-    .path-panel {
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 24px 16px 48px;
-      min-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 26px;
-    }
-    .unit-title {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 6px;
-    }
-    .stars {
-      font-size: 13px;
-      color: var(--gold);
-      text-align: center;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-    }
-    .connector {
-      width: 4px;
-      height: 22px;
-      border-left: 3px dashed #cbd5e1;
-      margin: 0 auto 6px;
-    }
-    .lesson-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      position: relative;
-    }
-    .node {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      border: none;
-      background: var(--green);
-      box-shadow: 0 6px 0 var(--green-dark);
+    .duo-node {
+      width: 78px;
+      height: 70px;
+      border-radius: 999px;
+      background: var(--duo-green);
+      box-shadow: 0 7px 0 var(--duo-green-shadow);
       color: #fff;
       font-size: 22px;
       font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .node.locked {
-      background: var(--locked);
-      box-shadow: 0 6px 0 var(--locked-dark);
+    .duo-node:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 var(--duo-green-shadow);
+    }
+    .duo-node.current {
+      outline: 6px solid #dcfce7;
+      outline-offset: 4px;
+    }
+    .duo-node.locked {
+      background: #94a3b8;
+      box-shadow: 0 7px 0 #64748b;
+      color: #f8fafc;
       cursor: not-allowed;
-      font-size: 20px;
-    }
-    .lesson-caption {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-      font-weight: 600;
     }
 
-    .owl-callout {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .duo-btn-green {
+      background: var(--duo-green);
+      box-shadow: 0 4px 0 var(--duo-green-shadow);
+      transition: transform 0.12s ease;
     }
-    .bubble {
-      background: #fff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #111827;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-      margin-bottom: 4px;
-      white-space: nowrap;
-    }
-    .owl-img {
-      width: 74px;
-      height: 74px;
-      object-fit: contain;
+    .duo-btn-green:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--duo-green-shadow);
     }
 
-    /* O'NG LUG'AT PANELI */
-    .dict-panel {
-      padding: 16px;
-      position: sticky;
-      top: 16px;
+    .duo-btn-blue {
+      background: var(--duo-blue);
+      box-shadow: 0 4px 0 var(--duo-blue-shadow);
+      transition: transform 0.12s ease;
     }
-    .search-box {
-      display: flex;
-      align-items: center;
-      background: #7c8492;
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
+    .duo-btn-blue:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--duo-blue-shadow);
     }
-    .search-box input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: #fff;
-      font-size: 13px;
-      outline: none;
-    }
-    .search-box input::placeholder { color: #e5e7eb; }
 
-    .sub-tabs {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
+    @keyframes owlFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
-    .sub-tabs span.active { color: var(--text); }
+    .owl-float { animation: owlFloat 2.4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Main 3-Column Layout -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-    .words-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    <!-- LEFT SIDEBAR -->
+    <aside class="lg:col-span-3 bg-white border border-slate-200 rounded-3xl p-4 shadow-sm lg:sticky lg:top-4">
+      <div class="flex items-center justify-between mb-5 px-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl font-black tracking-tight text-emerald-600">EngUz</span>
+        </div>
+        <div class="flex items-center gap-1.5" aria-label="Flags">
+          <!-- Uzbekistan Flag SVG -->
+          <svg class="w-7 h-5 rounded border border-slate-200 shadow-xs" viewBox="0 0 28 20">
+            <rect width="28" height="6.5" fill="#0099B5"/>
+            <rect y="6.5" width="28" height="7" fill="#FFFFFF"/>
+            <rect y="13.5" width="28" height="6.5" fill="#1EB53A"/>
+            <rect y="6.2" width="28" height="0.6" fill="#CE1126"/>
+            <rect y="13.2" width="28" height="0.6" fill="#CE1126"/>
+          </svg>
+          <!-- UK Flag SVG -->
+          <svg class="w-7 h-5 rounded border border-slate-200 shadow-xs" viewBox="0 0 28 20">
+            <rect width="28" height="20" fill="#012169"/>
+            <path d="M0,0 L28,20 M28,0 L0,20" stroke="#FFF" stroke-width="3.6"/>
+            <path d="M0,0 L28,20 M28,0 L0,20" stroke="#C8102E" stroke-width="2"/>
+            <path d="M14,0 V20 M0,10 H28" stroke="#FFF" stroke-width="6"/>
+            <path d="M14,0 V20 M0,10 H28" stroke="#C8102E" stroke-width="3.6"/>
+          </svg>
+        </div>
+      </div>
+
+      <nav class="space-y-1.5" id="sidebarNav">
+        <button data-tab="lessons" onclick="switchSidebarTab('lessons')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm bg-sky-50 text-sky-700 border-2 border-sky-200">
+          <span>🏠</span><span>Darslar</span>
+        </button>
+        <button data-tab="dictionary" onclick="switchSidebarTab('dictionary')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm text-slate-700 hover:bg-slate-100 border-2 border-transparent">
+          <span>📘</span><span>Lug'at</span>
+        </button>
+        <button data-tab="league" onclick="switchSidebarTab('league')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm text-slate-700 hover:bg-slate-100 border-2 border-transparent">
+          <span>🏆</span><span>Liga</span>
+        </button>
+        <button data-tab="shop" onclick="switchSidebarTab('shop')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm text-slate-700 hover:bg-slate-100 border-2 border-transparent">
+          <span>🛍️</span><span>Do'kon</span>
+        </button>
+        <button data-tab="profile" onclick="switchSidebarTab('profile')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm text-slate-700 hover:bg-slate-100 border-2 border-transparent">
+          <span>👤</span><span>Profil</span>
+        </button>
+      </nav>
+
+      <div class="mt-5 p-3.5 rounded-2xl bg-violet-50 border border-violet-200 text-violet-800 text-xs font-extrabold flex items-center justify-between">
+        <span>🔒 EngUz Pro faol emas</span>
+        <button onclick="switchSidebarTab('shop')" class="underline hover:text-violet-950">Ko'rish</button>
+      </div>
+    </aside>
+
+    <!-- CENTER PANEL -->
+    <main class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-sm min-h-[640px]">
+      <!-- Lessons View -->
+      <section id="view-lessons">
+        <div class="rounded-2xl bg-gradient-to-r from-emerald-500 to-lime-500 text-white p-4 sm:p-5 shadow-[0_5px_0_#3f9a00] flex items-center justify-between gap-3 mb-7">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-50">1-bo'lim, 11-dars</p>
+            <h1 class="text-lg sm:text-xl font-black mt-0.5">Sayohat va asosiy so'zlar</h1>
+          </div>
+          <button onclick="openQuizModal(11)" class="px-3.5 py-2 rounded-xl bg-white text-emerald-700 font-extrabold text-xs sm:text-sm shadow hover:bg-emerald-50 shrink-0">
+            Testni boshlash
+          </button>
+        </div>
+
+        <div id="zigzagPath" class="flex flex-col items-center gap-6 py-2"></div>
+      </section>
+
+      <!-- Secondary Sidebar Views -->
+      <section id="view-dictionary" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-black">Lug'at markazi</h2>
+          <button onclick="openAddWordModal()" class="duo-btn-green text-white text-xs font-extrabold px-3.5 py-2 rounded-xl">+ So'z qo'shish</button>
+        </div>
+        <p class="text-sm text-slate-600">O'ng paneldagi qidiruv va filtrlar orqali barcha so'zlarni eshitishingiz hamda yangi so'z qo'shishingiz mumkin.</p>
+        <div id="fullDictList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </section>
+
+      <section id="view-league" class="hidden space-y-3">
+        <h2 class="text-xl font-black">🏆 Haftalik Liga</h2>
+        <div class="rounded-2xl border border-slate-200 divide-y">
+          <div class="p-3.5 flex items-center justify-between font-bold text-sm"><span>1. Madina</span><span class="text-amber-500">420 XP</span></div>
+          <div class="p-3.5 flex items-center justify-between font-bold text-sm"><span>2. Javohir</span><span class="text-amber-500">310 XP</span></div>
+          <div class="p-3.5 flex items-center justify-between font-extrabold text-sm bg-emerald-50 text-emerald-800"><span>3. Siz (EngUz)</span><span id="leagueXp">120 XP</span></div>
+          <div class="p-3.5 flex items-center justify-between font-bold text-sm text-slate-500"><span>4. Aziza</span><span>95 XP</span></div>
+        </div>
+      </section>
+
+      <section id="view-shop" class="hidden space-y-4">
+        <h2 class="text-xl font-black">🛍️ Do'kon va Pro</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl border-2 border-rose-200 bg-rose-50/50">
+            <div class="font-black text-base">❤️ Yurakchalarni to'ldirish</div>
+            <p class="text-xs text-slate-600 mt-1">Maksimal 5 ta yurakchani tiklang.</p>
+            <button onclick="refillHearts()" class="mt-3 w-full py-2 rounded-xl bg-rose-500 text-white font-extrabold text-xs">Tiklash (Bepul demo)</button>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-violet-300 bg-violet-50">
+            <div class="font-black text-base">👑 EngUz Pro</div>
+            <p class="text-xs text-slate-600 mt-1">Barcha darslar va cheksiz mashqlar.</p>
+            <button onclick="showToast('EngUz Pro demo rejimda faollashtirildi!')" class="mt-3 w-full py-2 rounded-xl bg-violet-600 text-white font-extrabold text-xs">Faollashtirish</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-profile" class="hidden space-y-4">
+        <h2 class="text-xl font-black">👤 Profil</h2>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-2xl font-black" id="profStreak">5</div>
+            <div class="text-xs font-bold text-slate-600">Kunlik streak</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+            <div class="text-2xl font-black" id="profXp">120</div>
+            <div class="text-xs font-bold text-slate-600">Jami XP</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="text-2xl font-black" id="profHearts">5</div>
+            <div class="text-xs font-bold text-slate-600">Yurakchalar</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-4">
+      <!-- HUD -->
+      <div class="grid grid-cols-3 gap-2.5 bg-white border border-slate-200 rounded-3xl p-3 shadow-sm text-center font-black text-sm">
+        <div class="py-2 rounded-2xl bg-orange-50 border border-orange-200 text-orange-600">🔥 <span id="hudStreak">5</span></div>
+        <div class="py-2 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600">⚡ <span id="hudXp">120</span></div>
+        <div class="py-2 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600">❤️ <span id="hudHearts">5</span></div>
+      </div>
+
+      <!-- Super EngUz Card -->
+      <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="font-black text-base text-slate-900">Super EngUz</h3>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700">Yangi</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">Emotsiyali ovoz, tezkor lug'at va cheksiz testlar.</p>
+        <div class="mt-3 flex gap-2">
+          <button onclick="openQuizModal(11)" class="flex-1 duo-btn-blue text-white font-extrabold text-xs py-2.5 rounded-xl">Sinab ko'rish</button>
+          <button onclick="openAddWordModal()" class="px-3.5 py-2.5 rounded-xl border-2 border-emerald-500 text-emerald-700 font-extrabold text-xs hover:bg-emerald-50">+ So'z</button>
+        </div>
+      </div>
+
+      <!-- Dictionary Card -->
+      <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+        <div class="relative">
+          <input id="dictSearch" type="text" oninput="renderDictionary()" placeholder="So'zlarni qidirish..." class="w-full pl-3.5 pr-9 py-2.5 rounded-2xl bg-slate-100 border border-slate-200 text-sm font-semibold focus:outline-none focus:bg-white focus:border-sky-400" />
+          <span class="absolute right-3 top-2.5 text-slate-400">🔍</span>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-extrabold" id="filterTabs">
+          <button data-filter="Hammasi" onclick="setDictFilter('Hammasi')" class="filter-btn py-1.5 rounded-lg bg-white text-slate-900 shadow-xs">Hammasi</button>
+          <button data-filter="Lug'at" onclick="setDictFilter('Lug\'at')" class="filter-btn py-1.5 rounded-lg text-slate-600">Lug'at</button>
+          <button data-filter="Mashq" onclick="setDictFilter('Mashq')" class="filter-btn py-1.5 rounded-lg text-slate-600">Mashq</button>
+          <button data-filter="Darslar" onclick="setDictFilter('Darslar')" class="filter-btn py-1.5 rounded-lg text-slate-600">Darslar</button>
+        </div>
+
+        <!-- Emotion Selector -->
+        <div>
+          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">Ovoz emotsiyasi</div>
+          <div class="grid grid-cols-4 gap-1.5" id="emotionButtons">
+            <button data-emo="Normal" onclick="setEmotion('Normal')" class="emo-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-violet-600 text-white">Normal</button>
+            <button data-emo="Quvnoq" onclick="setEmotion('Quvnoq')" class="emo-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 text-slate-700">Quvnoq</button>
+            <button data-emo="Jiddiy" onclick="setEmotion('Jiddiy')" class="emo-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 text-slate-700">Jiddiy</button>
+            <button data-emo="Mehribon" onclick="setEmotion('Mehribon')" class="emo-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 text-slate-700">Mehribon</button>
+          </div>
+        </div>
+
+        <!-- Word Cards Grid -->
+        <div id="dictGrid" class="grid grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+
+        <!-- Daily Word Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-violet-200">Kunlik so'z</div>
+            <div class="text-sm font-black">"Learn" — "O'rganmoq"</div>
+          </div>
+          <button onclick="speak('Learn')" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold">🔊</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- QUIZ MODAL -->
+  <div id="quizModal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-slate-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <span id="quizBadge" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">11-dars testi</span>
+        <button onclick="closeQuizModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-600">✕</button>
+      </div>
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="quizQuestion" class="text-lg font-black text-slate-900"></h3>
+        <button id="quizAudioBtn" class="px-3 py-2 rounded-xl bg-sky-100 text-sky-700 font-extrabold text-xs shrink-0">🔊 Tinglash</button>
+      </div>
+      <div id="quizOptions" class="space-y-2.5"></div>
+      <div id="quizFeedback" class="text-sm font-extrabold min-h-[22px]"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeQuizModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Yopish</button>
+        <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden duo-btn-green text-white px-5 py-2 rounded-xl font-extrabold text-sm">Keyingi →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD WORD MODAL -->
+  <div id="addWordModal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-slate-200 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black">➕ Yangi so'z qo'shish</h3>
+        <button onclick="closeAddWordModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-600">✕</button>
+      </div>
+      <input id="inputEn" type="text" placeholder="Inglizcha (masalan: Airport)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+      <input id="inputTr" type="text" placeholder="Transkripsiya (masalan: [ˈeəpɔːt])" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+      <input id="inputUz" type="text" placeholder="O'zbekcha tarjima (masalan: Aeroport)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+      <select id="inputCat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
+        <option value="Lug'at">Lug'at</option>
+        <option value="Mashq">Mashq</option>
+        <option value="Darslar">Darslar</option>
+      </select>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeAddWordModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Bekor</button>
+        <button onclick="saveNewWord()" class="duo-btn-green text-white px-5 py-2 rounded-xl font-extrabold text-sm">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-extrabold px-4 py-3 rounded-2xl shadow-xl hidden z-50"></div>
+
+  <script>
+    const STORAGE_KEY = 'enguz_app_state_v1';
+
+    const DEFAULT_WORDS = [
+      { en: 'Hello', tr: '[heˈləʊ]', uz: 'Salom', cat: "Lug'at" },
+      { en: 'Welcome', tr: '[ˈwelkəm]', uz: 'Xush kelibsiz', cat: 'Darslar' },
+      { en: 'Good morning', tr: '[ɡʊd ˈmɔːrnɪŋ]', uz: 'Xayrli tong', cat: 'Darslar' },
+      { en: 'Thank you', tr: '[θæŋk juː]', uz: 'Rahmat', cat: 'Mashq' },
+      { en: 'Please', tr: '[pliːz]', uz: 'Iltimos', cat: 'Mashq' },
+      { en: 'Goodbye', tr: '[ɡʊdˈbaɪ]', uz: 'Xayr', cat: "Lug'at" }
+    ];
+
+    const LESSONS = [
+      { id: 9, title: 'Kiyim-kechak', stars: '★★★', state: 'done', shift: '' },
+      { id: 10, title: 'Oila va Kasblar', stars: '★★★', state: 'done', shift: '-translate-x-10' },
+      { id: 11, title: 'Vaqt va Kunlar', stars: '☆☆☆', state: 'current', shift: 'translate-x-6', owl: true },
+      { id: 12, title: 'Kasblar', stars: '', state: 'locked', shift: '-translate-x-8' },
+      { id: 13, title: "Maktab va Ta'lim", stars: '', state: 'locked', shift: 'translate-x-4' }
+    ];
+
+    const EMOTIONS = {
+      Normal:   { rate: 0.96, pitch: 1.0 },
+      Quvnoq:   { rate: 1.12, pitch: 1.28 },
+      Jiddiy:   { rate: 0.84, pitch: 0.78 },
+      Mehribon: { rate: 0.88, pitch: 1.12 }
+    };
+
+    let state = {
+      streak: 5,
+      xp: 120,
+      hearts: 5,
+      emotion: 'Normal',
+      filter: 'Hammasi',
+      words: DEFAULT_WORDS
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            words: Array.isArray(parsed.words) && parsed.words.length ? parsed.words : DEFAULT_WORDS
+          };
+        }
+      } catch (err) {
+        console.warn('LocalStorage read error:', err);
+      }
     }
-    .word-tile {
-      border: 2px
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('LocalStorage save error:', err);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function speak(text) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('Brauzer ovoz sintezini qo‘llamaydi');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        const cfg = EMOTIONS[state.emotion] || EMOTIONS.Normal;
+        utter.rate = cfg.rate;
+        utter.pitch = cfg.pitch;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showToast('Ovoz ijro etishda xatolik');
+      }
+    }
+
+    function updateHUD() {
+      document.getElementById('hudStreak').textContent = state.streak;
+      document.getElementById('hudXp').textContent = state.xp;
+      document.getElementById('hudHearts').textContent = state.hearts;
+      document.getElementById('profStreak').textContent = state.streak;
+      document.getElementById('profXp').textContent = state.xp;
+      document.getElementById('profHearts').textContent = state.hearts;
+      document.getElementById('leagueXp').textContent = `${state.xp} XP`;
+    }
+
+    function renderPath() {
+      const container = document.getElementById('zigzagPath');
+      const owlSvg = `
+        <div class="owl-float flex flex-col items-center select-none">
+          <div class="bg-white border-2 border-emerald-400 text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-xl shadow-sm whitespace-nowrap mb-1">
+            Keling, o'rganamiz!
+          </div>
+          <svg class="w-16 h-16" viewBox="0 0 80 80" aria-label="Green Owl Mascot">
+            <ellipse cx="40" cy="44" rx="24" ry="27" fill="#58cc02" stroke="#3f9a00" stroke-width="3"/>
+            <ellipse cx="40" cy="53" rx="15" ry="15" fill="#a3e635"/>
+            <circle cx="31" cy="35" r="9" fill="#ffffff" stroke="#3f9a00" stroke-width="2.5"/>
+            <circle cx="49" cy="35" r="9" fill="#ffffff" stroke="#3f9a00" stroke-width="2.5"/>
+            <circle cx="32" cy="35" r="4" fill="#1e293b"/>
+            <circle cx="48" cy="35" r="4" fill="#1e293b"/>
+            <polygon points="40,40 35,48 45,48" fill="#f59e0b"/>
+            <path d="M18,44 Q9,49 16,56" fill="none" stroke="#3f9a00" stroke-width="4" stroke-linecap="round"/>
+            <path d="M62,44 Q71,49 64,56" fill="none" stroke="#3f9a00" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      `;
+
+      container.innerHTML = LESSONS.map((l) => {
+        const isLocked = l.state === 'locked';
+        const isCurrent = l.state === 'current';
+        return `
+          <div class="relative flex flex-col items-center ${l.shift}">
+            ${l.stars ? `<div class="text-amber-400 text-sm tracking-widest mb-1">${l.stars}</div>` : '<div class="h-5"></div>'}
+            <div class="relative flex items-center gap-3">
+              ${isCurrent ? `<span class="absolute -top-7 left-1/2 -translate-x-1/2 bg-white border-2 border-emerald-500 text-emerald-700 text-[11px] font-black uppercase px-3 py-0.5 rounded-full shadow-xs whitespace-nowrap">Boshlash</span>` : ''}
+              <button
+                ${isLocked ? 'disabled' : `onclick="openQuizModal(${l.id})"`}
+                class="duo-node ${isCurrent ? 'current' : ''} ${isLocked ? 'locked' : ''}"
+              >
+                ${isLocked ? '🔒' : l.id}
+              </button>
+              ${l.owl ? owlSvg : ''}
+            </div>
+            <div class="text-xs font-bold text-slate-600 mt-2">${l.title}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDictionary() {
+      const q = (document.getElementById('dictSearch').value || '').trim().toLowerCase();
+      const filtered = state.words.filter((w) => {
+        const matchFilter = state.filter === 'Hammasi' || w.cat === state.filter;
+        const matchQuery = !q || w.en.toLowerCase().includes(q) || w.uz.toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+
+      const cardHtml = (w) => `
+        <div class="border-2 border-lime-500 rounded-2xl p-2.5 bg-white text-center flex flex-col items-center justify-between">
+          <div class="text-[10px] font-extrabold uppercase text-slate-400">${w.cat}</div>
+          <div class="font-black text-sm text-slate-900 mt-0.5">${w.en}</div>
+          <div class="text-[11px] text-slate-500">${w.tr || ''}</div>
+          <div class="text-xs font-bold text-emerald-700 mt-0.5">${w.uz}</div>
+          <button onclick="speak('${w.en.replace(/'/g, "\\'")}')" class="mt-2 w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold flex items-center justify-center shadow-xs">🔊</button>
+        </div>
+      `;
+
+      const grid = document.getElementById('dictGrid');
+      const fullGrid = document.getElementById('fullDictList');
+      const html = filtered.length
+        ? filtered.map(cardHtml).join('')
+        : '<div class="col-span-2 text-center text-xs text-slate-500 py-6">So‘z topilmadi</div>';
+
+      grid.innerHTML = html;
+      fullGrid.innerHTML = html;
+    }
+
+    function setDictFilter(filterName) {
+      state.filter = filterName;
+      saveState();
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const active = btn.dataset.filter === filterName;
+        btn.className = active
+          ? 'filter-btn py-1.5 rounded-lg bg-white text-slate-900 shadow-xs'
+          : 'filter-btn py-1.5 rounded-lg text-slate-600';
+      });
+      renderDictionary();
+    }
+
+    function setEmotion(emo) {
+      state.emotion = emo;
+      saveState();
+      document.querySelectorAll('.emo-btn').forEach((btn) => {
+        const active = btn.dataset.emo === emo;
+        btn.className = active
+          ? 'emo-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-violet-600 text-white'
+          : 'emo-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 text-slate-700';
+      });
+      showToast(`Ovoz emotsiyasi: ${emo}`);
+    }
+
+    function switchSidebarTab(tab) {
+      const views = ['lessons', 'dictionary', 'league', 'shop', 'profile'];
+      views.forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm bg-sky-50 text-sky-700 border-2 border-sky-200'
+          : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm text-slate-700 hover:bg-slate-100 border-2 border-transparent';
+      });
+    }
+
+    // Quiz Modal Logic
+    let quizLessonId = 11;
+    let quizIndex = 0;
+    let quizAnswered = false;
+
+    function openQuizModal(lessonId) {
+      if (state.hearts <= 0) {
+        showToast("Yurakchalar tugadi! Do'kondan tiklang.");
+        switchSidebarTab('shop');
+        return;
+      }
+      quizLessonId = lessonId;
+      quizIndex = 0;
+      document.getElementById('quizModal').classList.remove('hidden');
+      document.getElementById('quizModal').classList.add('flex');
+      renderQuizQuestion();
+    }
+
+    function closeQuizModal() {
+      document.getElementById('quizModal').classList.add('hidden');
+      document.getElementById('quizModal').classList.remove('flex');
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const target = state.words[quizIndex % state.words.length];
+      const distractors = state.words
+        .filter((w) => w.uz !== target.uz)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 2)
+        .map((w) => w.uz);
+      const options = [target.uz, ...distractors].sort(() => Math.random() - 0.5);
+
+      document.getElementById('quizBadge').textContent = `${quizLessonId}-dars • Savol ${quizIndex + 1}`;
+      document.getElementById('quizQuestion').textContent = `"${target.en}" so'zining tarjimasi qaysi?`;
+      document.getElementById('quizAudioBtn').onclick = () => speak(target.en);
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('quizNextBtn').classList.add('hidden');
+
+      const optsWrap = document.getElementById('quizOptions');
+      optsWrap.innerHTML = options.map((opt) => `
+        <button onclick="submitQuizAnswer(this, '${opt.replace(/'/g, "\\'")}', '${target.uz.replace(/'/g, "\\'")}')" class="w-full text-left px-4 py-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-extrabold text-sm transition">
+          ${opt}
+        </button>
+      `).join('');
+
+      speak(target.en);
+    }
+
+    function submitQuizAnswer(btn, picked, correct) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const fb = document.getElementById('quizFeedback');
+
+      if (picked === correct) {
+        btn.className = 'w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold text-sm';
+        state.xp += 15;
+        fb.className = 'text-sm font-extrabold text-emerald-600 min-h-[22px]';
+        fb.textContent = "Barakalla! To'g'ri javob (+15 XP).";
+      } else {
+        btn.className = 'w-full text-left px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-extrabold text-sm';
+        state.hearts = Math.max(0, state.hearts - 1);
+        fb.className = 'text-sm font-extrabold text-rose-600 min-h-[22px]';
+        fb.textContent = `Noto'g'ri. To'g'ri javob: ${correct} (-1 ❤️)`;
+      }
+
+      saveState();
+      updateHUD();
+      document.getElementById('quizNextBtn').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (state.hearts <= 0) {
+        closeQuizModal();
+        showToast("Yurakchalar tugadi! Do'kondan tiklang.");
+        switchSidebarTab('shop');
+        return;
+      }
+      quizIndex += 1;
+      renderQuizQuestion();
+    }
+
+    // Add Word Modal
+    function openAddWordModal() {
+      document.getElementById('addWordModal').classList.remove('hidden');
+      document.getElementById('addWordModal').classList.add('flex');
+    }
+
+    function closeAddWordModal() {
+      document.getElementById('addWordModal').classList.add('hidden');
+      document.getElementById('addWordModal').classList.remove('flex');
+    }
+
+    function saveNewWord() {
+      const en = document.getElementById('inputEn').value.trim();
+      const tr = document.getElementById('inputTr').value.trim();
+      const uz = document.getElementById('inputUz').value.trim();
+      const cat = document.getElementById('inputCat').value;
+
+      if (!en || !uz) {
+        showToast("Inglizcha va o'zbekcha so'zni kiriting");
+        return;
+      }
+
+      state.words.unshift({ en, tr: tr || '[...]', uz, cat });
+      saveState();
+      renderDictionary();
+
+      document.getElementById('inputEn').value = '';
+      document.getElementById('inputTr').value = '';
+      document.getElementById('inputUz').value = '';
+      closeAddWordModal();
+      showToast(`"${en}" lug'atga saqlandi!`);
+    }
+
+    function refillHearts() {
+      state.hearts = 5;
+      saveState();
+      updateHUD();
+      showToast('Yurakchalar 5 taga tiklandi! ❤️');
+    }
+
+    // Initialize
+    loadState();
+    updateHUD();
+    renderPath();
+    setDictFilter(state.filter);
+    setEmotion(state.emotion);
+  </script>
+</body>
+</html>
