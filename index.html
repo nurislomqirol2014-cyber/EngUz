@@ -361,4 +361,284 @@
       box-shadow: 0 4px 0 var(--primary-dark);
     }
     .flashcard {
-      border: 2px solid var(--blue); border-radius: 18px; padding: 40px 2
+      border: 2px solid var(--blue); border-radius: 18px; padding: 40px 20px;
+      text-align: center; font-size: 26px; font-weight: 900; cursor: pointer;
+      background: #f8fafc; margin: 16px 0;
+    }
+
+    @media (max-width: 980px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar, .right-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 2 SONIYALIK SPLASH SCREEN -->
+  <div id="splash">
+    <div class="splash-glass">
+      <img src="boyqush-eski.png" alt="EngUz Boyqush" class="splash-owl" onerror="this.outerHTML='<div style=font-size:72px>🦉</div>'">
+      <h1>EngUz</h1>
+      <p>Emotsiyali ovoz • Aqlli lug'at • Testlar</p>
+      <div class="splash-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="edge-owl-bar">
+    <img src="boyqush-eski.png" alt="Boyqush" class="edge-owl" onerror="this.outerHTML='🦉'">
+    <span>EngUz — Ingliz tilini qiziqarli va oson o'rganing!</span>
+  </div>
+
+  <div class="app-shell">
+    <aside class="panel sidebar">
+      <div class="brand">🇺🇿🇬🇧 EngUz</div>
+      <button class="nav-btn active" onclick="showTab('lessons', this)">🏠 Darslar</button>
+      <button class="nav-btn" onclick="showTab('flashcards', this)">🃏 Fleshkarta</button>
+      <button class="nav-btn" onclick="showTab('quiz', this)">📝 Mini-test</button>
+      <button class="nav-btn" onclick="showTab('addword', this)">➕ So'z qo'shish</button>
+      <button class="nav-btn" onclick="showTab('pro', this)">👑 Pro</button>
+
+      <div class="stats-row">
+        <div class="stat-pill">🔥 <span id="streakVal">5</span></div>
+        <div class="stat-pill">⚡ <span id="xpVal">120</span></div>
+        <div class="stat-pill">❤️ <span id="heartsVal">5</span></div>
+      </div>
+    </aside>
+
+    <main class="panel center-area">
+      <section id="tab-lessons">
+        <h2 style="text-align:center; margin-bottom:10px;">O'quv yo'li</h2>
+        <div class="path-wrap" id="lessonsList"></div>
+      </section>
+
+      <section id="tab-flashcards" class="hidden">
+        <h2>🃏 Fleshkartalar</h2>
+        <div class="flashcard" id="flashcardBox" onclick="flipCard()">Hello</div>
+        <div style="display:flex; gap:10px; justify-content:center;">
+          <button class="primary-btn" onclick="speakWord(words[cardIndex].en)">🔊 Tinglash</button>
+          <button class="primary-btn" style="background:var(--blue); box-shadow:0 4px 0 var(--blue-dark);" onclick="nextCard()">Keyingi ➡️</button>
+        </div>
+      </section>
+
+      <section id="tab-quiz" class="hidden">
+        <h2 style="margin-bottom:12px;">✨ Neobichniy Mini-test</h2>
+        <div id="quizBox"></div>
+      </section>
+
+      <section id="tab-addword" class="hidden">
+        <h2>➕ Shaxsiy so'z qo'shish</h2>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+          <input id="newEn" class="search-input" placeholder="Inglizcha so'z (masalan: Book)" />
+          <input id="newUz" class="search-input" placeholder="O'zbekcha tarjima (masalan: Kitob)" />
+          <input id="newTr" class="search-input" placeholder="Transkripsiya (ixtiyoriy)" />
+          <button class="primary-btn" onclick="addCustomWord()">Lug'atga saqlash</button>
+          <p id="addMsg" style="font-size:13px; color:#059669; font-weight:700;"></p>
+        </div>
+      </section>
+
+      <section id="tab-pro" class="hidden">
+        <h2>👑 EngUz Pro</h2>
+        <p style="color:var(--muted); margin:8px 0 16px;">Cheksiz yurakchalar va barcha darslar.</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="panel"><h3>Oylik</h3><p style="font-size:22px;font-weight:900;margin:8px 0;">19 000 so'm</p><button class="primary-btn" style="width:100%;">Tanlash</button></div>
+          <div class="panel" style="border-color:var(--gold);"><h3>Yillik</h3><p style="font-size:22px;font-weight:900;margin:8px 0;">149 000 so'm</p><button class="primary-btn" style="width:100%;background:var(--purple);box-shadow:0 4px 0 #5b21b6;">Eng foydali</button></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="panel right-panel">
+      <div class="dict-head">
+        <input type="text" id="searchInput" class="search-input" placeholder="So'zlarni qidirish..." oninput="renderDictionary()" />
+        <img src="boyqush-eski.png" alt="Lug'at boyqushi" class="dict-owl" onerror="this.outerHTML='🦉'">
+      </div>
+      <div class="emotion-bar">
+        <button class="emo-btn active" onclick="setEmotion('normal', this)">Normal</button>
+        <button class="emo-btn" onclick="setEmotion('happy', this)">Quvnoq</button>
+        <button class="emo-btn" onclick="setEmotion('serious', this)">Jiddiy</button>
+        <button class="emo-btn" onclick="setEmotion('kind', this)">Mehribon</button>
+      </div>
+      <div class="dict-grid" id="dictGrid"></div>
+      <div class="daily-word">
+        <span>🚀 "Learn" — "O'rganmoq"</span>
+        <button class="speak-btn" onclick="speakWord('Learn')">🔊</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="edge-owl-bar bottom-owl-bar">
+    <img src="boyqush-eski.png" alt="Boyqush" class="edge-owl" onerror="this.outerHTML='🦉'">
+    <span>Bugungi maqsadingizni bajardingizmi? EngUz bilan davom eting!</span>
+  </div>
+
+  <script>
+    // 2 SONIYADA SPLASHNI YOPISH
+    function hideSplash() {
+      const s = document.getElementById('splash');
+      if (!s) return;
+      s.classList.add('hide');
+      setTimeout(() => { s.style.display = 'none'; }, 450);
+    }
+    setTimeout(hideSplash, 2000);
+    window.addEventListener('error', hideSplash);
+
+    const emotions = {
+      normal:  { rate: 0.95, pitch: 1.0 },
+      happy:   { rate: 1.08, pitch: 1.25 },
+      serious: { rate: 0.85, pitch: 0.8 },
+      kind:    { rate: 0.88, pitch: 1.1 }
+    };
+    let currentEmotion = localStorage.getItem('enguz_emo') || 'normal';
+    function setEmotion(key, btn) {
+      currentEmotion = key;
+      localStorage.setItem('enguz_emo', key);
+      document.querySelectorAll('.emo-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      const emo = emotions[currentEmotion] || emotions.normal;
+      u.rate = emo.rate; u.pitch = emo.pitch;
+      speechSynthesis.speak(u);
+    }
+
+    const defaultWords = [
+      { en: 'Hello', uz: 'Salom', tr: '[heˈləʊ]' },
+      { en: 'Welcome', uz: 'Xush kelibsiz', tr: '[ˈwelkəm]' },
+      { en: 'Good morning', uz: 'Xayrli tong', tr: '[ɡʊd ˈmɔːrnɪŋ]' },
+      { en: 'Thank you', uz: 'Rahmat', tr: '[θæŋk juː]' },
+      { en: 'Please', uz: 'Iltimos', tr: '[pliːz]' },
+      { en: 'Goodbye', uz: 'Xayr', tr: '[ɡʊdˈbaɪ]' }
+    ];
+    let words = JSON.parse(localStorage.getItem('enguz_words')) || defaultWords;
+    let xp = Number(localStorage.getItem('enguz_xp')) || 120;
+    let hearts = Number(localStorage.getItem('enguz_hearts')) || 5;
+
+    function updateStats() {
+      document.getElementById('xpVal').textContent = xp;
+      document.getElementById('heartsVal').textContent = hearts;
+      localStorage.setItem('enguz_xp', xp);
+      localStorage.setItem('enguz_hearts', hearts);
+    }
+
+    function renderDictionary() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const grid = document.getElementById('dictGrid');
+      const filtered = words.filter(w => w.en.toLowerCase().includes(q) || w.uz.toLowerCase().includes(q));
+      grid.innerHTML = filtered.map(w => `
+        <div class="word-card">
+          <h4>${w.en}</h4>
+          <div class="tr">${w.tr || ''}</div>
+          <div class="uz">${w.uz}</div>
+          <button class="speak-btn" onclick="speakWord('${w.en.replace(/'/g, "\\'")}')">🔊</button>
+        </div>
+      `).join('');
+    }
+
+    const lessons = [
+      { id: 9, title: 'Kiyim-kechak', stars: '★★☆', locked: false },
+      { id: 10, title: 'Oila va Kasblar', stars: '★★★', locked: false },
+      { id: 11, title: 'Vaqt va Sonlar', stars: '☆☆☆', locked: false, hasDuoOwl: true },
+      { id: 12, title: 'Sayohat', stars: '', locked: true },
+      { id: 13, title: 'Taomlar', stars: '', locked: true }
+    ];
+
+    function renderLessons() {
+      const wrap = document.getElementById('lessonsList');
+      wrap.innerHTML = lessons.map(l => `
+        <div>
+          <div class="stars">${l.stars}</div>
+          <div class="lesson-row">
+            <button class="lesson-node ${l.locked ? 'locked' : ''}" onclick="${l.locked ? '' : `startLesson(${l.id})`}">${l.locked ? '🔒' : l.id}</button>
+            ${l.hasDuoOwl ? `
+              <div class="duo-owl-box">
+                <div class="duo-speech">Keling, o'rganamiz!</div>
+                <img src="boyqush-duo.png" alt="EngUz Maskot" class="duo-owl" onerror="this.outerHTML='🦉'">
+              </div>
+            ` : ''}
+          </div>
+          <div class="lesson-label">${l.title}</div>
+        </div>
+      `).join('');
+    }
+
+    function startLesson() {
+      xp += 10;
+      updateStats();
+      showTab('quiz', document.querySelectorAll('.nav-btn')[2]);
+    }
+
+    function showTab(name, btn) {
+      ['lessons', 'flashcards', 'quiz', 'addword', 'pro'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (name === 'quiz') renderQuiz();
+    }
+
+    let cardIndex = 0, showingUz = false;
+    function flipCard() {
+      showingUz = !showingUz;
+      const w = words[cardIndex];
+      document.getElementById('flashcardBox').textContent = showingUz ? w.uz : w.en;
+    }
+    function nextCard() {
+      cardIndex = (cardIndex + 1) % words.length;
+      showingUz = false;
+      document.getElementById('flashcardBox').textContent = words[cardIndex].en;
+    }
+
+    let quizIndex = 0;
+    function renderQuiz() {
+      const box = document.getElementById('quizBox');
+      const target = words[quizIndex % words.length];
+      const options = [target.uz, ...words.filter(w => w.uz !== target.uz).slice(0, 2).map(w => w.uz)].sort(() => Math.random() - 0.5);
+      box.innerHTML = `
+        <div class="quiz-card">
+          <div class="quiz-top">
+            <span>SAVOL #${(quizIndex % words.length) + 1}</span>
+            <span>+15 XP</span>
+          </div>
+          <div class="quiz-question">"${target.en}" so'zining tarjimasi qaysi?</div>
+          ${options.map(o => `<button class="option-btn" onclick="checkQuiz(this, '${o.replace(/'/g, "\\'")}', '${target.uz.replace(/'/g, "\\'")}')">${o}</button>`).join('')}
+          <p id="quizFeedback" style="margin-top:14px; font-weight:800;"></p>
+        </div>
+      `;
+    }
+    function checkQuiz(btn, picked, correct) {
+      const fb = document.getElementById('quizFeedback');
+      if (picked === correct) {
+        btn.classList.add('correct');
+        fb.style.color = '#4ade80';
+        fb.textContent = "To‘g‘ri! +15 XP 🎉";
+        xp += 15; quizIndex++; updateStats();
+        setTimeout(renderQuiz, 900);
+      } else {
+        btn.classList.add('wrong');
+        fb.style.color = '#fb7185';
+        fb.textContent = `Noto‘g‘ri. To‘g‘ri javob: ${correct}`;
+        if (hearts > 0) hearts--;
+        updateStats();
+      }
+    }
+
+    function addCustomWord() {
+      const en = document.getElementById('newEn').value.trim();
+      const uz = document.getElementById('newUz').value.trim();
+      const tr = document.getElementById('newTr').value.trim();
+      if (!en || !uz) return;
+      words.unshift({ en, uz, tr });
+      localStorage.setItem('enguz_words', JSON.stringify(words));
+      document.getElementById('addMsg').textContent = `"${en}" lug'atga qo'shildi!`;
+      renderDictionary();
+    }
+
+    updateStats();
+    renderLessons();
+    renderDictionary();
+  </script>
+</body>
+</html>
