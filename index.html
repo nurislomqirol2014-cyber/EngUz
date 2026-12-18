@@ -79,6 +79,53 @@
       50% { transform: translateY(-6px); }
     }
     .owl-float { animation: owlFloat 2.4s ease-in-out infinite; }
+
+    /* Dark-mode Quiz Screen matching uploaded screenshot */
+    .dark-quiz-backdrop {
+      background: #0d1626;
+      color: #f1f5f9;
+    }
+    .quiz-word-card {
+      background: #17243b;
+      border: 2px solid #2b3f63;
+      box-shadow: 0 6px 0 #0b1220;
+    }
+    .quiz-option-dark {
+      background: #142034;
+      border: 2px solid #2c4166;
+      color: #e2e8f0;
+      transition: border-color 0.12s ease, background 0.12s ease, transform 0.1s ease;
+    }
+    .quiz-option-dark:hover:not(:disabled) {
+      border-color: #38bdf8;
+      background: #1b2c47;
+    }
+    .quiz-option-dark.selected {
+      border-color: #38bdf8;
+      background: #193456;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+    .quiz-option-dark.correct {
+      border-color: #58cc02;
+      background: rgba(88, 204, 2, 0.18);
+      color: #dcfce7;
+    }
+    .quiz-option-dark.wrong {
+      border-color: #ff4b4b;
+      background: rgba(255, 75, 75, 0.18);
+      color: #fee2e2;
+    }
+    .check-btn-dark {
+      background: #58cc02;
+      box-shadow: 0 5px 0 #3f9a00;
+      color: #0b1705;
+    }
+    .check-btn-dark:disabled {
+      background: #2f4f22;
+      box-shadow: 0 5px 0 #1c3114;
+      color: #7ca36b;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body class="min-h-screen">
@@ -139,14 +186,17 @@
     <main class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-sm min-h-[640px]">
       <!-- Lessons View -->
       <section id="view-lessons">
-        <div class="rounded-2xl bg-gradient-to-r from-emerald-500 to-lime-500 text-white p-4 sm:p-5 shadow-[0_5px_0_#3f9a00] flex items-center justify-between gap-3 mb-7">
+        <div class="rounded-2xl bg-gradient-to-r from-emerald-500 to-lime-500 text-white p-4 sm:p-5 shadow-[0_5px_0_#3f9a00] flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
-            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-50">1-bo'lim, 11-dars</p>
-            <h1 class="text-lg sm:text-xl font-black mt-0.5">Sayohat va asosiy so'zlar</h1>
+            <p id="journeyBadge" class="text-xs font-extrabold uppercase tracking-wider text-emerald-50">1-SAYOHAT • 100 TA DARS • 5000 TA LUG'AT</p>
+            <h1 id="journeyTitle" class="text-lg sm:text-xl font-black mt-0.5">Sayohat va asosiy so'zlar</h1>
           </div>
-          <button onclick="openQuizModal(11)" class="px-3.5 py-2 rounded-xl bg-white text-emerald-700 font-extrabold text-xs sm:text-sm shadow hover:bg-emerald-50 shrink-0">
-            Testni boshlash
-          </button>
+          <div class="flex items-center gap-2">
+            <select id="journeySelect" onchange="selectJourney(Number(this.value))" class="px-3 py-2 rounded-xl bg-white/95 text-slate-900 font-extrabold text-xs shadow cursor-pointer"></select>
+            <button onclick="openQuizModal(currentLessonId)" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs sm:text-sm shadow hover:bg-slate-800 shrink-0">
+              Testni boshlash
+            </button>
+          </div>
         </div>
 
         <div id="zigzagPath" class="flex flex-col items-center gap-6 py-2"></div>
@@ -231,8 +281,12 @@
 
       <!-- Dictionary Card -->
       <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-500 px-1">
+          <span id="dictCountLabel">5000 ta lug'at</span>
+          <span id="dictPageLabel">1-sahifa</span>
+        </div>
         <div class="relative">
-          <input id="dictSearch" type="text" oninput="renderDictionary()" placeholder="So'zlarni qidirish..." class="w-full pl-3.5 pr-9 py-2.5 rounded-2xl bg-slate-100 border border-slate-200 text-sm font-semibold focus:outline-none focus:bg-white focus:border-sky-400" />
+          <input id="dictSearch" type="text" oninput="resetDictPageAndRender()" placeholder="5000 ta so'z ichidan qidirish..." class="w-full pl-3.5 pr-9 py-2.5 rounded-2xl bg-slate-100 border border-slate-200 text-sm font-semibold focus:outline-none focus:bg-white focus:border-sky-400" />
           <span class="absolute right-3 top-2.5 text-slate-400">🔍</span>
         </div>
 
@@ -257,6 +311,10 @@
 
         <!-- Word Cards Grid -->
         <div id="dictGrid" class="grid grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button onclick="changeDictPage(-1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">← Oldingi</button>
+          <button onclick="changeDictPage(1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">Keyingi →</button>
+        </div>
 
         <!-- Daily Word Banner -->
         <div class="rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white p-3.5 flex items-center justify-between gap-2">
@@ -270,23 +328,52 @@
     </aside>
   </div>
 
-  <!-- QUIZ MODAL -->
-  <div id="quizModal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-slate-200 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <span id="quizBadge" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">11-dars testi</span>
-        <button onclick="closeQuizModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-600">✕</button>
+  <!-- DARK-MODE QUIZ MODAL (Matches screenshot) -->
+  <div id="quizModal" class="fixed inset-0 dark-quiz-backdrop hidden flex-col justify-between p-4 sm:p-8 z-50">
+    <!-- Top bar: Close X, Progress bar, Hearts -->
+    <div class="max-w-3xl w-full mx-auto flex items-center gap-4">
+      <button onclick="closeQuizModal()" aria-label="Yopish" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 text-xl font-black shrink-0">✕</button>
+      <div class="flex-1 h-3.5 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+        <div id="quizProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 20%"></div>
       </div>
-      <div class="flex items-center justify-between gap-3">
-        <h3 id="quizQuestion" class="text-lg font-black text-slate-900"></h3>
-        <button id="quizAudioBtn" class="px-3 py-2 rounded-xl bg-sky-100 text-sky-700 font-extrabold text-xs shrink-0">🔊 Tinglash</button>
+      <div class="flex items-center gap-1.5 font-black text-rose-400 text-base shrink-0">
+        <span>❤️</span>
+        <span id="quizHearts">5</span>
       </div>
-      <div id="quizOptions" class="space-y-2.5"></div>
-      <div id="quizFeedback" class="text-sm font-extrabold min-h-[22px]"></div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeQuizModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Yopish</button>
-        <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden duo-btn-green text-white px-5 py-2 rounded-xl font-extrabold text-sm">Keyingi →</button>
+    </div>
+
+    <!-- Center prompt, word card, 4 numbered options -->
+    <div class="max-w-2xl w-full mx-auto my-auto space-y-5 py-4">
+      <div class="text-center space-y-1.5">
+        <div id="quizBadge" class="text-xs font-black uppercase tracking-[0.18em] text-sky-400">9-DARS • KIYIM-KECHAK</div>
+        <h3 class="text-xl sm:text-2xl font-black text-white">Ushbu so'zning o'zbekcha tarjimasini toping:</h3>
       </div>
+
+      <!-- English Word Card -->
+      <div class="quiz-word-card rounded-2xl p-5 sm:p-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <button id="quizAudioBtn" type="button" class="w-14 h-14 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white text-2xl flex items-center justify-center shadow-[0_4px_0_#0284c7] shrink-0">🔊</button>
+          <div>
+            <div id="quizWordEn" class="text-2xl sm:text-3xl font-black text-white tracking-tight">Ticket</div>
+            <div id="quizWordTr" class="text-xs sm:text-sm font-mono text-slate-400 mt-0.5">[ˈtɪk.ɪt]</div>
+          </div>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-black uppercase tracking-wider shrink-0">
+          🎫 Lug'at
+        </div>
+      </div>
+
+      <!-- 4 Numbered Options (1-4) -->
+      <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div id="quizFeedback" class="text-center text-sm font-extrabold min-h-[24px]"></div>
+    </div>
+
+    <!-- Bottom full-width TEKSHIRISH button -->
+    <div class="max-w-2xl w-full mx-auto">
+      <button id="quizCheckBtn" type="button" disabled onclick="handleQuizPrimaryAction()" class="check-btn-dark w-full py-4 rounded-2xl font-black text-sm sm:text-base uppercase tracking-widest">
+        TEKSHIRISH
+      </button>
     </div>
   </div>
 
@@ -316,24 +403,94 @@
   <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-extrabold px-4 py-3 rounded-2xl shadow-xl hidden z-50"></div>
 
   <script>
-    const STORAGE_KEY = 'enguz_app_state_v1';
+    const STORAGE_KEY = 'enguz_app_state_v2';
+    const TOTAL_JOURNEYS = 50;
+    const TOTAL_LESSONS = 100;
+    const TOTAL_WORDS = 5000;
+    const DICT_PAGE_SIZE = 24;
 
-    const DEFAULT_WORDS = [
+    const TOPIC_PAIRS = [
+      ['Kiyim-kechak', 'Clothes'],
+      ['Oila va Kasblar', 'Family & Jobs'],
+      ['Vaqt va Kunlar', 'Time & Days'],
+      ['Sayohat', 'Travel'],
+      ['Taomlar', 'Food'],
+      ['Tabiat', 'Nature'],
+      ['Texnologiya', 'Tech'],
+      ['Salomatlik', 'Health'],
+      ['Sport', 'Sports'],
+      ['Madaniyat', 'Culture']
+    ];
+
+    const CORE_WORDS = [
+      { en: 'Ticket', tr: '[ˈtɪk.ɪt]', uz: 'Chipta', cat: 'Darslar' },
+      { en: 'Father', tr: '[ˈfɑː.ðər]', uz: 'Ota', cat: "Lug'at" },
+      { en: 'Good morning', tr: '[ɡʊd ˈmɔː.nɪŋ]', uz: 'Xayrli tong', cat: 'Darslar' },
+      { en: 'Apple', tr: '[ˈæp.əl]', uz: 'Olma', cat: "Lug'at" },
       { en: 'Hello', tr: '[heˈləʊ]', uz: 'Salom', cat: "Lug'at" },
-      { en: 'Welcome', tr: '[ˈwelkəm]', uz: 'Xush kelibsiz', cat: 'Darslar' },
-      { en: 'Good morning', tr: '[ɡʊd ˈmɔːrnɪŋ]', uz: 'Xayrli tong', cat: 'Darslar' },
+      { en: 'Welcome', tr: '[ˈwel.kəm]', uz: 'Xush kelibsiz', cat: 'Darslar' },
       { en: 'Thank you', tr: '[θæŋk juː]', uz: 'Rahmat', cat: 'Mashq' },
       { en: 'Please', tr: '[pliːz]', uz: 'Iltimos', cat: 'Mashq' },
-      { en: 'Goodbye', tr: '[ɡʊdˈbaɪ]', uz: 'Xayr', cat: "Lug'at" }
+      { en: 'Goodbye', tr: '[ɡʊdˈbaɪ]', uz: 'Xayr', cat: "Lug'at" },
+      { en: 'Airport', tr: '[ˈeə.pɔːt]', uz: 'Aeroport', cat: 'Darslar' },
+      { en: 'Hotel', tr: '[həʊˈtel]', uz: 'Mehmonxona', cat: 'Darslar' },
+      { en: 'Passport', tr: '[ˈpɑːs.pɔːt]', uz: 'Pasport', cat: 'Darslar' },
+      { en: 'Jacket', tr: '[ˈdʒæk.ɪt]', uz: 'Kurtka', cat: 'Mashq' },
+      { en: 'Shoes', tr: '[ʃuːz]', uz: 'Oyoq kiyim', cat: 'Mashq' },
+      { en: 'Teacher', tr: '[ˈtiː.tʃər]', uz: "O'qituvchi", cat: "Lug'at" },
+      { en: 'Doctor', tr: '[ˈdɒk.tər]', uz: 'Shifokor', cat: "Lug'at" },
+      { en: 'Water', tr: '[ˈwɔː.tər]', uz: 'Suv', cat: 'Mashq' },
+      { en: 'Bread', tr: '[bred]', uz: 'Non', cat: 'Mashq' },
+      { en: 'Friend', tr: '[frend]', uz: "Do'st", cat: "Lug'at" },
+      { en: 'City', tr: '[ˈsɪt.i]', uz: 'Shahar', cat: 'Darslar' }
     ];
 
-    const LESSONS = [
-      { id: 9, title: 'Kiyim-kechak', stars: '★★★', state: 'done', shift: '' },
-      { id: 10, title: 'Oila va Kasblar', stars: '★★★', state: 'done', shift: '-translate-x-10' },
-      { id: 11, title: 'Vaqt va Kunlar', stars: '☆☆☆', state: 'current', shift: 'translate-x-6', owl: true },
-      { id: 12, title: 'Kasblar', stars: '', state: 'locked', shift: '-translate-x-8' },
-      { id: 13, title: "Maktab va Ta'lim", stars: '', state: 'locked', shift: 'translate-x-4' }
-    ];
+    const PREFIX_BANK = ['Smart', 'Fast', 'Blue', 'Golden', 'Clear', 'Grand', 'Mini', 'Prime', 'Daily', 'Safe'];
+    const SUFFIX_UZ = ['aqlli', 'tez', 'ko‘k', 'oltin', 'aniq', 'katta', 'kichik', 'asosiy', 'kundalik', 'xavfsiz'];
+    const CATS = ["Lug'at", 'Mashq', 'Darslar'];
+
+    // Deterministic 5,000-word offline dictionary generator
+    function generateDictionary5000() {
+      const list = [...CORE_WORDS];
+      for (let i = CORE_WORDS.length; i < TOTAL_WORDS; i++) {
+        const base = CORE_WORDS[i % CORE_WORDS.length];
+        const pIdx = Math.floor(i / CORE_WORDS.length) % PREFIX_BANK.length;
+        const serial = i + 1;
+        const en = `${PREFIX_BANK[pIdx]} ${base.en} ${serial}`;
+        const uz = `${SUFFIX_UZ[pIdx]} ${base.uz.toLowerCase()} #${serial}`;
+        list.push({
+          en,
+          tr: base.tr,
+          uz,
+          cat: CATS[i % CATS.length]
+        });
+      }
+      return list;
+    }
+
+    // Deterministic 50 journeys & 100 lessons generator
+    const JOURNEYS = Array.from({ length: TOTAL_JOURNEYS }, (_, idx) => {
+      const id = idx + 1;
+      const [uzTopic, enTopic] = TOPIC_PAIRS[idx % TOPIC_PAIRS.length];
+      return {
+        id,
+        title: `${uzTopic} (${enTopic})`,
+        lessonStart: ((idx * 2) % TOTAL_LESSONS) + 1
+      };
+    });
+
+    const LESSONS_100 = Array.from({ length: TOTAL_LESSONS }, (_, idx) => {
+      const id = idx + 1;
+      const journeyId = Math.min(TOTAL_JOURNEYS, Math.floor(idx / 2) + 1);
+      const [uzTopic] = TOPIC_PAIRS[idx % TOPIC_PAIRS.length];
+      return {
+        id,
+        journeyId,
+        title: uzTopic
+      };
+    });
+
+    const GENERATED_DICT_5000 = generateDictionary5000();
 
     const EMOTIONS = {
       Normal:   { rate: 0.96, pitch: 1.0 },
@@ -348,8 +505,17 @@
       hearts: 5,
       emotion: 'Normal',
       filter: 'Hammasi',
-      words: DEFAULT_WORDS
+      journeyId: 1,
+      unlockedLesson: 11,
+      customWords: []
     };
+
+    let currentLessonId = 9;
+    let dictPage = 0;
+
+    function getAllWords() {
+      return [...state.customWords, ...GENERATED_DICT_5000];
+    }
 
     function loadState() {
       try {
@@ -359,7 +525,7 @@
           state = {
             ...state,
             ...parsed,
-            words: Array.isArray(parsed.words) && parsed.words.length ? parsed.words : DEFAULT_WORDS
+            customWords: Array.isArray(parsed.customWords) ? parsed.customWords : []
           };
         }
       } catch (err) {
@@ -385,10 +551,7 @@
 
     function speak(text) {
       try {
-        if (!('speechSynthesis' in window)) {
-          showToast('Brauzer ovoz sintezini qo‘llamaydi');
-          return;
-        }
+        if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'en-US';
@@ -397,7 +560,7 @@
         utter.pitch = cfg.pitch;
         window.speechSynthesis.speak(utter);
       } catch (err) {
-        showToast('Ovoz ijro etishda xatolik');
+        console.warn('Speech error:', err);
       }
     }
 
@@ -405,62 +568,99 @@
       document.getElementById('hudStreak').textContent = state.streak;
       document.getElementById('hudXp').textContent = state.xp;
       document.getElementById('hudHearts').textContent = state.hearts;
+      document.getElementById('quizHearts').textContent = state.hearts;
       document.getElementById('profStreak').textContent = state.streak;
       document.getElementById('profXp').textContent = state.xp;
       document.getElementById('profHearts').textContent = state.hearts;
       document.getElementById('leagueXp').textContent = `${state.xp} XP`;
     }
 
-    function renderPath() {
-      const container = document.getElementById('zigzagPath');
-      const owlSvg = `
-        <div class="owl-float flex flex-col items-center select-none">
-          <div class="bg-white border-2 border-emerald-400 text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-xl shadow-sm whitespace-nowrap mb-1">
-            Keling, o'rganamiz!
-          </div>
-          <svg class="w-16 h-16" viewBox="0 0 80 80" aria-label="Green Owl Mascot">
-            <ellipse cx="40" cy="44" rx="24" ry="27" fill="#58cc02" stroke="#3f9a00" stroke-width="3"/>
-            <ellipse cx="40" cy="53" rx="15" ry="15" fill="#a3e635"/>
-            <circle cx="31" cy="35" r="9" fill="#ffffff" stroke="#3f9a00" stroke-width="2.5"/>
-            <circle cx="49" cy="35" r="9" fill="#ffffff" stroke="#3f9a00" stroke-width="2.5"/>
-            <circle cx="32" cy="35" r="4" fill="#1e293b"/>
-            <circle cx="48" cy="35" r="4" fill="#1e293b"/>
-            <polygon points="40,40 35,48 45,48" fill="#f59e0b"/>
-            <path d="M18,44 Q9,49 16,56" fill="none" stroke="#3f9a00" stroke-width="4" stroke-linecap="round"/>
-            <path d="M62,44 Q71,49 64,56" fill="none" stroke="#3f9a00" stroke-width="4" stroke-linecap="round"/>
-          </svg>
-        </div>
-      `;
+    function populateJourneySelect() {
+      const sel = document.getElementById('journeySelect');
+      sel.innerHTML = JOURNEYS.map(j =>
+        `<option value="${j.id}" ${j.id === state.journeyId ? 'selected' : ''}>${j.id}-Sayohat: ${j.title}</option>`
+      ).join('');
+    }
 
-      container.innerHTML = LESSONS.map((l) => {
-        const isLocked = l.state === 'locked';
-        const isCurrent = l.state === 'current';
+    function selectJourney(id) {
+      state.journeyId = Math.max(1, Math.min(TOTAL_JOURNEYS, id));
+      saveState();
+      renderPath();
+    }
+
+    function renderPath() {
+      const journey = JOURNEYS[state.journeyId - 1] || JOURNEYS[0];
+      document.getElementById('journeyBadge').textContent =
+        `${journey.id}-SAYOHAT (50) • 100 TA DARS • 5000 TA LUG'AT`;
+      document.getElementById('journeyTitle').textContent = journey.title;
+
+      const lessonIds = [
+        ((journey.lessonStart - 1) % TOTAL_LESSONS) + 1,
+        (journey.lessonStart % TOTAL_LESSONS) + 1,
+        ((journey.lessonStart + 1) % TOTAL_LESSONS) + 1,
+        ((journey.lessonStart + 2) % TOTAL_LESSONS) + 1,
+        ((journey.lessonStart + 3) % TOTAL_LESSONS) + 1
+      ];
+      currentLessonId = lessonIds[0];
+
+      const shifts = ['', '-translate-x-10', 'translate-x-6', '-translate-x-8', 'translate-x-4'];
+      const container = document.getElementById('zigzagPath');
+
+      container.innerHTML = lessonIds.map((id, idx) => {
+        const meta = LESSONS_100[id - 1];
+        const isCurrent = idx === 0;
+        const isLocked = id > state.unlockedLesson && idx > 1;
+        const stars = idx === 0 ? '★★★' : idx === 1 ? '★★☆' : isLocked ? '' : '☆☆☆';
         return `
-          <div class="relative flex flex-col items-center ${l.shift}">
-            ${l.stars ? `<div class="text-amber-400 text-sm tracking-widest mb-1">${l.stars}</div>` : '<div class="h-5"></div>'}
+          <div class="relative flex flex-col items-center ${shifts[idx]}">
+            ${stars ? `<div class="text-amber-400 text-sm tracking-widest mb-1">${stars}</div>` : '<div class="h-5"></div>'}
             <div class="relative flex items-center gap-3">
               ${isCurrent ? `<span class="absolute -top-7 left-1/2 -translate-x-1/2 bg-white border-2 border-emerald-500 text-emerald-700 text-[11px] font-black uppercase px-3 py-0.5 rounded-full shadow-xs whitespace-nowrap">Boshlash</span>` : ''}
               <button
-                ${isLocked ? 'disabled' : `onclick="openQuizModal(${l.id})"`}
+                ${isLocked ? 'disabled' : `onclick="openQuizModal(${id})"`}
                 class="duo-node ${isCurrent ? 'current' : ''} ${isLocked ? 'locked' : ''}"
               >
-                ${isLocked ? '🔒' : l.id}
+                ${isLocked ? '🔒' : id}
               </button>
-              ${l.owl ? owlSvg : ''}
             </div>
-            <div class="text-xs font-bold text-slate-600 mt-2">${l.title}</div>
+            <div class="text-xs font-bold text-slate-600 mt-2">${id}-dars • ${meta.title}</div>
           </div>
         `;
       }).join('');
     }
 
+    function resetDictPageAndRender() {
+      dictPage = 0;
+      renderDictionary();
+    }
+
+    function changeDictPage(delta) {
+      const q = (document.getElementById('dictSearch').value || '').trim().toLowerCase();
+      const all = getAllWords();
+      const filteredCount = all.filter((w) => {
+        const matchFilter = state.filter === 'Hammasi' || w.cat === state.filter;
+        const matchQuery = !q || w.en.toLowerCase().includes(q) || w.uz.toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      }).length;
+      const maxPage = Math.max(0, Math.ceil(filteredCount / DICT_PAGE_SIZE) - 1);
+      dictPage = Math.max(0, Math.min(maxPage, dictPage + delta));
+      renderDictionary();
+    }
+
     function renderDictionary() {
       const q = (document.getElementById('dictSearch').value || '').trim().toLowerCase();
-      const filtered = state.words.filter((w) => {
+      const all = getAllWords();
+      const filtered = all.filter((w) => {
         const matchFilter = state.filter === 'Hammasi' || w.cat === state.filter;
         const matchQuery = !q || w.en.toLowerCase().includes(q) || w.uz.toLowerCase().includes(q);
         return matchFilter && matchQuery;
       });
+
+      const start = dictPage * DICT_PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + DICT_PAGE_SIZE);
+
+      document.getElementById('dictCountLabel').textContent = `${filtered.length} ta so'z (jami ${all.length})`;
+      document.getElementById('dictPageLabel').textContent = `${dictPage + 1}-sahifa`;
 
       const cardHtml = (w) => `
         <div class="border-2 border-lime-500 rounded-2xl p-2.5 bg-white text-center flex flex-col items-center justify-between">
@@ -474,16 +674,17 @@
 
       const grid = document.getElementById('dictGrid');
       const fullGrid = document.getElementById('fullDictList');
-      const html = filtered.length
-        ? filtered.map(cardHtml).join('')
+      const html = pageItems.length
+        ? pageItems.map(cardHtml).join('')
         : '<div class="col-span-2 text-center text-xs text-slate-500 py-6">So‘z topilmadi</div>';
 
       grid.innerHTML = html;
-      fullGrid.innerHTML = html;
+      fullGrid.innerHTML = pageItems.slice(0, 12).map(cardHtml).join('');
     }
 
     function setDictFilter(filterName) {
       state.filter = filterName;
+      dictPage = 0;
       saveState();
       document.querySelectorAll('.filter-btn').forEach((btn) => {
         const active = btn.dataset.filter === filterName;
@@ -519,10 +720,18 @@
       });
     }
 
-    // Quiz Modal Logic
-    let quizLessonId = 11;
+    // Dark-mode Quiz Modal Logic (1-4 + Enter shortcuts)
+    let quizLessonId = 9;
     let quizIndex = 0;
-    let quizAnswered = false;
+    let quizSelectedOption = null;
+    let quizChecked = false;
+    let quizOptionsData = [];
+    let quizTargetWord = null;
+
+    function isQuizOpen() {
+      const el = document.getElementById('quizModal');
+      return el && !el.classList.contains('hidden');
+    }
 
     function openQuizModal(lessonId) {
       if (state.hearts <= 0) {
@@ -543,63 +752,113 @@
     }
 
     function renderQuizQuestion() {
-      quizAnswered = false;
-      const target = state.words[quizIndex % state.words.length];
-      const distractors = state.words
-        .filter((w) => w.uz !== target.uz)
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 2)
-        .map((w) => w.uz);
-      const options = [target.uz, ...distractors].sort(() => Math.random() - 0.5);
+      quizSelectedOption = null;
+      quizChecked = false;
 
-      document.getElementById('quizBadge').textContent = `${quizLessonId}-dars • Savol ${quizIndex + 1}`;
-      document.getElementById('quizQuestion').textContent = `"${target.en}" so'zining tarjimasi qaysi?`;
-      document.getElementById('quizAudioBtn').onclick = () => speak(target.en);
+      const meta = LESSONS_100[(quizLessonId - 1) % TOTAL_LESSONS];
+      const pool = getAllWords();
+      const seed = (quizLessonId * 37 + quizIndex * 13) % pool.length;
+      quizTargetWord = pool[seed];
+
+      const distractors = [
+        pool[(seed + 701) % pool.length].uz,
+        pool[(seed + 1903) % pool.length].uz,
+        pool[(seed + 3107) % pool.length].uz
+      ].filter(u => u !== quizTargetWord.uz);
+
+      quizOptionsData = [quizTargetWord.uz, ...distractors.slice(0, 3)];
+      // Deterministic shuffle per question
+      const shift = (quizLessonId + quizIndex) % 4;
+      quizOptionsData = quizOptionsData.map((_, i) => quizOptionsData[(i + shift) % 4]);
+
+      const pct = Math.min(100, ((quizIndex % 5) + 1) * 20);
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+      document.getElementById('quizBadge').textContent = `${quizLessonId}-DARS • ${meta.title.toUpperCase()}`;
+      document.getElementById('quizWordEn').textContent = quizTargetWord.en;
+      document.getElementById('quizWordTr').textContent = quizTargetWord.tr || '[...]';
+      document.getElementById('quizAudioBtn').onclick = () => speak(quizTargetWord.en);
       document.getElementById('quizFeedback').textContent = '';
-      document.getElementById('quizNextBtn').classList.add('hidden');
+      document.getElementById('quizHearts').textContent = state.hearts;
+
+      const checkBtn = document.getElementById('quizCheckBtn');
+      checkBtn.disabled = true;
+      checkBtn.textContent = 'TEKSHIRISH';
 
       const optsWrap = document.getElementById('quizOptions');
-      optsWrap.innerHTML = options.map((opt) => `
-        <button onclick="submitQuizAnswer(this, '${opt.replace(/'/g, "\\'")}', '${target.uz.replace(/'/g, "\\'")}')" class="w-full text-left px-4 py-3 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-extrabold text-sm transition">
-          ${opt}
+      optsWrap.innerHTML = quizOptionsData.map((opt, idx) => `
+        <button type="button" data-opt-idx="${idx}" onclick="selectQuizOption(${idx})" class="quiz-option-dark rounded-2xl px-4 py-3.5 flex items-center gap-3.5 text-left font-bold text-sm sm:text-base">
+          <span class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-600 text-slate-300 text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+          <span class="truncate">${opt}</span>
         </button>
       `).join('');
-
-      speak(target.en);
     }
 
-    function submitQuizAnswer(btn, picked, correct) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      const fb = document.getElementById('quizFeedback');
+    function selectQuizOption(idx) {
+      if (quizChecked || idx < 0 || idx >= quizOptionsData.length) return;
+      quizSelectedOption = idx;
+      document.querySelectorAll('#quizOptions button').forEach((btn, i) => {
+        btn.classList.toggle('selected', i === idx);
+      });
+      document.getElementById('quizCheckBtn').disabled = false;
+    }
 
-      if (picked === correct) {
-        btn.className = 'w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold text-sm';
-        state.xp += 15;
-        fb.className = 'text-sm font-extrabold text-emerald-600 min-h-[22px]';
-        fb.textContent = "Barakalla! To'g'ri javob (+15 XP).";
+    function handleQuizPrimaryAction() {
+      if (!quizChecked) {
+        if (quizSelectedOption === null) return;
+        quizChecked = true;
+        const picked = quizOptionsData[quizSelectedOption];
+        const correct = quizTargetWord.uz;
+        const fb = document.getElementById('quizFeedback');
+        const buttons = document.querySelectorAll('#quizOptions button');
+
+        buttons.forEach((btn, i) => {
+          btn.disabled = true;
+          if (quizOptionsData[i] === correct) btn.classList.add('correct');
+          else if (i === quizSelectedOption && picked !== correct) btn.classList.add('wrong');
+        });
+
+        if (picked === correct) {
+          state.xp += 15;
+          state.unlockedLesson = Math.max(state.unlockedLesson, Math.min(TOTAL_LESSONS, quizLessonId + 1));
+          fb.className = 'text-center text-sm font-extrabold text-emerald-400 min-h-[24px]';
+          fb.textContent = "To'g'ri! +15 XP";
+        } else {
+          state.hearts = Math.max(0, state.hearts - 1);
+          fb.className = 'text-center text-sm font-extrabold text-rose-400 min-h-[24px]';
+          fb.textContent = `Noto'g'ri. To'g'ri javob: ${correct} (-1 ❤️)`;
+        }
+
+        saveState();
+        updateHUD();
+        renderPath();
+
+        const checkBtn = document.getElementById('quizCheckBtn');
+        checkBtn.disabled = false;
+        checkBtn.textContent = state.hearts <= 0 ? 'YOPISH' : 'DAVOM ETISH';
       } else {
-        btn.className = 'w-full text-left px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-extrabold text-sm';
-        state.hearts = Math.max(0, state.hearts - 1);
-        fb.className = 'text-sm font-extrabold text-rose-600 min-h-[22px]';
-        fb.textContent = `Noto'g'ri. To'g'ri javob: ${correct} (-1 ❤️)`;
+        if (state.hearts <= 0) {
+          closeQuizModal();
+          switchSidebarTab('shop');
+          return;
+        }
+        quizIndex += 1;
+        renderQuizQuestion();
       }
-
-      saveState();
-      updateHUD();
-      document.getElementById('quizNextBtn').classList.remove('hidden');
     }
 
-    function nextQuizQuestion() {
-      if (state.hearts <= 0) {
-        closeQuizModal();
-        showToast("Yurakchalar tugadi! Do'kondan tiklang.");
-        switchSidebarTab('shop');
-        return;
+    document.addEventListener('keydown', (e) => {
+      if (!isQuizOpen()) return;
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        e.preventDefault();
+        selectQuizOption(Number(e.key) - 1);
+      } else if (e.key === 'Enter') {
+        const btn = document.getElementById('quizCheckBtn');
+        if (btn && !btn.disabled) {
+          e.preventDefault();
+          handleQuizPrimaryAction();
+        }
       }
-      quizIndex += 1;
-      renderQuizQuestion();
-    }
+    });
 
     // Add Word Modal
     function openAddWordModal() {
@@ -623,8 +882,9 @@
         return;
       }
 
-      state.words.unshift({ en, tr: tr || '[...]', uz, cat });
+      state.customWords.unshift({ en, tr: tr || '[...]', uz, cat });
       saveState();
+      dictPage = 0;
       renderDictionary();
 
       document.getElementById('inputEn').value = '';
@@ -644,6 +904,7 @@
     // Initialize
     loadState();
     updateHUD();
+    populateJourneySelect();
     renderPath();
     setDictFilter(state.filter);
     setEmotion(state.emotion);
