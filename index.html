@@ -1,3 +1,93 @@
+/* Boyqushlar uchun umumiy bezak */
+.mascot-img {
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+
+/* 1. Dars (11-dars) yonidagi yangi Duolingo uslubidagi boyqush */
+.lesson-mascot-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.duo-owl-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 12px;
+}
+
+.duo-speech {
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f2937;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+.duo-owl {
+  width: 72px;
+  height: 72px;
+  animation: owlBounce 2.2s infinite ease-in-out;
+}
+
+@keyframes owlBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 2. Tepada va pastda turadigan eski boyqush */
+.top-owl-bar,
+.bottom-owl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+.edge-owl {
+  width: 44px;
+  height: 44px;
+}
+
+/* 3. Lug'atlar (o'ng panel) yonidagi eski boyqush */
+.dict-header-with-owl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dict-owl {
+  width: 48px;
+<div class="lesson-mascot-wrap">
+  <!-- Sizning 11-dars tugmangiz shu yerda turadi -->
+  <button class="lesson-node">11</button>
+
+  <!-- Yangi Duolingo uslubidagi boyqush -->
+  <div class="duo-owl-box">
+    <div class="duo-speech">Keling, o'rganamiz!</div>
+    <img src="boyqush-duo.png" alt="EngUz maskoti" class="mascot-img duo-owl">
+  </div>
+</div>
+<div class="top-owl-bar">
+  <img src="boyqush-eski.png" alt="Boyqush" class="mascot-img edge-owl">
+  <span><strong>EngUz</strong> — ingliz tilini oson o'rganing!</span>
+</div>
+  height: 48px;
+  flex-shrink: 0;
+}
 <!DOCTYPE html>
 <html lang="uz" data-theme="light">
 <head>
@@ -574,4 +664,392 @@
         <div style="font-weight:700; font-size:14px;" id="quizCounter">Savol 1 / 5</div>
       </div>
       <div class="card">
-        <div style="font-size:12px; color:var(--primary); font-weight:700; margin-bottom:6px;">To‘g‘ri tarjimasini
+        <div style="font-size:12px; color:var(--primary); font-weight:700; margin-bottom:6px;">To‘g‘ri tarjimasini toping</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+          <div style="font-size:26px; font-weight:800;" id="quizQuestionWord">Success</div>
+          <button class="icon-btn" onclick="speakWord(document.getElementById('quizQuestionWord').textContent, this)">🔊</button>
+        </div>
+        <div id="quizOptions"></div>
+      </div>
+    </section>
+
+    <!-- 4. ENGUZ PRO -->
+    <section id="screen-pro" class="screen">
+      <div class="card hero-card">
+        <div class="hero-title">EngUz Pro’ga o‘ting 👑</div>
+        <div class="hero-desc">Reklamasiz, to‘liq oflayn, barcha ovoz emotsiyalari va IELTS/CEFR sinov testlari bilan tezroq o‘rganing.</div>
+      </div>
+
+      <div class="plan-card">
+        <div style="font-weight:700; font-size:15px;">Oylik Tarif</div>
+        <div class="plan-price">19 000 so‘m <span style="font-size:13px; color:var(--text-muted); font-weight:500;">/ oy</span></div>
+        <ul class="plan-list">
+          <li>✓ Reklamalarni butunlay o‘chirish</li>
+          <li>✓ Cheksiz jonlar (❤️) va xatolar ustida ishlash</li>
+          <li>✓ Shaxsiy lug‘atni oflayn saqlash</li>
+        </ul>
+        <button class="btn btn-soft" onclick="activatePro('Oylik')">Oylikni yoqish (Demo)</button>
+      </div>
+
+      <div class="plan-card popular">
+        <div class="plan-badge">Eng foydali • -40%</div>
+        <div style="font-weight:700; font-size:15px;">Yillik Tarif</div>
+        <div class="plan-price">139 000 so‘m <span style="font-size:13px; color:var(--text-muted); font-weight:500;">/ yil</span></div>
+        <ul class="plan-list">
+          <li>✓ Oylik tarifdagi hamma imkoniyatlar</li>
+          <li>✓ To‘liq IELTS & CEFR mock testlar</li>
+          <li>✓ Kurs yakunida rasmiy PDF sertifikat</li>
+          <li>✓ Yangi darslarga birinchi bo‘lib kirish</li>
+        </ul>
+        <button class="btn btn-pro" onclick="activatePro('Yillik')">EngUz Pro’ni faollashtirish</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">Obuna holati</div>
+        <div style="font-size:13px; color:var(--text-muted);" id="proStatusText">Siz hozir Bepul (Free) rejimdasiz.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchScreen('home')">
+      <span class="icon">🏠</span><span>Darslar</span>
+    </button>
+    <button class="nav-btn" id="nav-dict" onclick="switchScreen('dict')">
+      <span class="icon">📖</span><span>Lug‘at</span>
+    </button>
+    <button class="nav-btn" id="nav-quiz" onclick="startQuiz()">
+      <span class="icon">⚡</span><span>Mini-test</span>
+    </button>
+    <button class="nav-btn" id="nav-pro" onclick="switchScreen('pro')">
+      <span class="icon">👑</span><span>Pro</span>
+    </button>
+  </nav>
+
+  <div id="toast"></div>
+
+  <script>
+    // --- Ovoz Emotsiyalari (rate = tezlik, pitch = ohang balandligi) ---
+    const EMOTIONS = {
+      normal:  { label: "Normal",   emoji: "😊", rate: 0.94, pitch: 1.0,  desc: "Tabiiy va aniq talaffuz", sample: "Hello! Welcome to EngUz." },
+      happy:   { label: "Quvnoq",   emoji: "🤩", rate: 1.12, pitch: 1.28, desc: "Ko‘tarinki, tezkor va quvnoq ohang", sample: "Awesome! You are doing amazing today!" },
+      serious: { label: "Jiddiy",   emoji: "😎", rate: 0.80, pitch: 0.78, desc: "Sekin, chuqur va jiddiy ohang", sample: "Focus. Discipline brings real success." },
+      calm:    { label: "Mehribon", emoji: "😌", rate: 0.84, pitch: 1.12, desc: "Yumshoq, ohista va tushunarli ohang", sample: "Take your time. You can learn anything." }
+    };
+
+    const DEFAULT_WORDS = [
+      { id: 1, en: "Achieve", uz: "Erishmoq", ex: "You can achieve your goals with daily practice.", saved: false },
+      { id: 2, en: "Confidence", uz: "O‘ziga ishonch", ex: "Speaking every day builds confidence.", saved: true },
+      { id: 3, en: "Improve", uz: "Yaxshilamoq", ex: "Reading books will improve your vocabulary.", saved: false },
+      { id: 4, en: "Opportunity", uz: "Imkoniyat", ex: "Learning English opens every opportunity.", saved: false },
+      { id: 5, en: "Habit", uz: "Odat", ex: "Study for 10 minutes as a daily habit.", saved: true },
+      { id: 6, en: "Knowledge", uz: "Bilim", ex: "Knowledge is the best investment.", saved: false },
+      { id: 7, en: "Challenge", uz: "Qiyinchilik / Sinov", ex: "Accept the challenge and never give up.", saved: false },
+      { id: 8, en: "Success", uz: "Muvaffaqiyat", ex: "Consistency is the key to success.", saved: false }
+    ];
+
+    const LESSONS = [
+      { id: 1, icon: "👋", title: "Kundalik muomala", meta: "10 ta ibora • Boshlang‘ich", xp: 20 },
+      { id: 2, icon: "📚", title: "Maktab va Ta’lim", meta: "15 ta so‘z • O‘rta", xp: 25 },
+      { id: 3, icon: "💼", title: "Ish va Karyera", meta: "12 ta so‘z • IELTS", xp: 30 },
+      { id: 4, icon: "✈️", title: "Sayohat va Aeroport", meta: "14 ta ibora • Amaliy", xp: 25 }
+    ];
+
+    let state = JSON.parse(localStorage.getItem('enguz_state_v2')) || {
+      streak: 1,
+      xp: 0,
+      hearts: 5,
+      isPro: false,
+      theme: 'light',
+      emotion: 'normal',
+      completedLessons: [],
+      words: DEFAULT_WORDS
+    };
+
+    let showSavedOnly = false;
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let quizQueue = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+
+    function saveState() {
+      localStorage.setItem('enguz_state_v2', JSON.stringify(state));
+      updateHeader();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // --- Emotsiyali Ovoz (TTS) ---
+    function setEmotion(emKey) {
+      if (!EMOTIONS[emKey]) return;
+      state.emotion = emKey;
+      saveState();
+      applyEmotionUI();
+      const em = EMOTIONS[emKey];
+      showToast(`${em.emoji} Ovoz emotsiyasi: ${em.label}`);
+      speakWord(em.sample);
+    }
+
+    function applyEmotionUI() {
+      const current = EMOTIONS[state.emotion] || EMOTIONS.normal;
+      document.getElementById('emotionDesc').textContent = current.desc;
+      document.querySelectorAll('.emotion-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.em === state.emotion);
+      });
+    }
+
+    function testEmotionVoice() {
+      const current = EMOTIONS[state.emotion] || EMOTIONS.normal;
+      speakWord(current.sample);
+    }
+
+    function speakWord(text, btnEl = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast("Telefoningizda ovozli o‘qish qo‘llab-quvvatlanmaydi");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const em = EMOTIONS[state.emotion] || EMOTIONS.normal;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = em.rate;
+      utter.pitch = em.pitch;
+
+      if (btnEl) {
+        btnEl.classList.add('speaking');
+        utter.onend = () => btnEl.classList.remove('speaking');
+        utter.onerror = () => btnEl.classList.remove('speaking');
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    // --- Theme ---
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    }
+    document.getElementById('themeToggle').onclick = () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    };
+
+    // --- Header ---
+    function updateHeader() {
+      document.getElementById('streakCount').textContent = state.streak;
+      document.getElementById('xpCount').textContent = state.xp;
+      document.getElementById('heartsCount').textContent = state.isPro ? '∞' : state.hearts;
+      document.getElementById('proBadge').style.display = state.isPro ? 'inline-block' : 'none';
+      document.getElementById('proStatusText').textContent = state.isPro
+        ? "Tabriklaymiz! Sizda EngUz Pro faol (Reklamasiz, cheksiz jon)."
+        : "Siz hozir Bepul (Free) rejimdasiz.";
+
+      const dailyGoal = 50;
+      const pct = Math.min(100, Math.round((state.xp % dailyGoal) / dailyGoal * 100));
+      document.getElementById('dailyProgressFill').style.width = (state.xp >= dailyGoal ? 100 : pct) + '%';
+      document.getElementById('dailyProgressText').textContent = `Kunlik progress: ${state.xp} / ${dailyGoal} XP`;
+
+      document.getElementById('savedCount').textContent = state.words.filter(w => w.saved).length;
+      document.getElementById('completedCount').textContent = `${state.completedLessons.length} / ${LESSONS.length} tugatilgan`;
+    }
+
+    // --- Navigation ---
+    function switchScreen(name) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(`screen-${name}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const navBtn = document.getElementById(`nav-${name}`);
+      if (navBtn) navBtn.classList.add('active');
+
+      if (name === 'dict') { renderDictionary(); renderFlashcard(); }
+      if (name === 'home') renderLessons();
+    }
+
+    // --- Lessons ---
+    function renderLessons() {
+      document.getElementById('lessonsList').innerHTML = LESSONS.map(l => {
+        const done = state.completedLessons.includes(l.id);
+        return `
+          <div class="lesson-item" onclick="completeLesson(${l.id}, ${l.xp})">
+            <div class="lesson-icon">${l.icon}</div>
+            <div class="lesson-info">
+              <div class="lesson-title">${l.title}</div>
+              <div class="lesson-meta">${l.meta} • +${l.xp} XP</div>
+            </div>
+            <div style="font-size:18px;">${done ? '✅' : '→'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function completeLesson(id, xp) {
+      if (!state.completedLessons.includes(id)) {
+        state.completedLessons.push(id);
+        state.xp += xp;
+        showToast(`Dars tugatildi! +${xp} XP 🎉`);
+      } else {
+        state.xp += 5;
+        showToast(`Takrorlash uchun +5 XP ⚡`);
+      }
+      saveState();
+      renderLessons();
+    }
+
+    function watchRewardedAd() {
+      showToast("Reklama ko‘rsatilmoqda...");
+      setTimeout(() => {
+        state.hearts += 2;
+        state.xp += 15;
+        saveState();
+        showToast("Rahmat! +2 ❤️ va +15 XP qo‘shildi");
+      }, 1500);
+    }
+
+    // --- Dictionary ---
+    function renderDictionary() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const list = state.words.filter(w => {
+        const matches = w.en.toLowerCase().includes(q) || w.uz.toLowerCase().includes(q);
+        return showSavedOnly ? (matches && w.saved) : matches;
+      });
+      const el = document.getElementById('dictList');
+      if (!list.length) {
+        el.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">Hech qanday so‘z topilmadi.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(w => `
+        <div class="word-card">
+          <div>
+            <div class="word-en">${w.en}</div>
+            <div class="word-uz">${w.uz}</div>
+            ${w.ex ? `<div class="word-ex">“${w.ex}”</div>` : ''}
+          </div>
+          <div class="word-actions">
+            <button class="icon-btn" onclick="speakWord('${w.en.replace(/'/g, "\\'")}', this)" title="Talaffuz">🔊</button>
+            <button class="icon-btn" onclick="toggleSaveWord(${w.id})" title="Saqlash">${w.saved ? '⭐' : '☆'}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSaveWord(id) {
+      const word = state.words.find(w => w.id === id);
+      if (!word) return;
+      word.saved = !word.saved;
+      saveState();
+      renderDictionary();
+      showToast(word.saved ? "Shaxsiy lug‘atga saqlandi ⭐" : "Saqlanganlardan o‘chirildi");
+    }
+
+    function toggleSavedFilter() {
+      showSavedOnly = !showSavedOnly;
+      document.getElementById('toggleSavedBtn').className = showSavedOnly ? 'btn btn-primary' : 'btn btn-soft';
+      renderDictionary();
+    }
+
+    function addCustomWord() {
+      const en = document.getElementById('newEn').value.trim();
+      const uz = document.getElementById('newUz').value.trim();
+      if (!en || !uz) return showToast("Ikkala maydonni ham to‘ldiring");
+      state.words.unshift({ id: Date.now(), en, uz, ex: "", saved: true });
+      document.getElementById('newEn').value = '';
+      document.getElementById('newUz').value = '';
+      saveState();
+      renderDictionary();
+      showToast(`"${en}" shaxsiy lug‘atga qo‘shildi!`);
+    }
+
+    // --- Flashcard ---
+    function renderFlashcard() {
+      if (!state.words.length) return;
+      const w = state.words[fcIndex % state.words.length];
+      document.getElementById('fcFront').textContent = fcFlipped ? w.uz : w.en;
+      document.getElementById('fcBack').textContent = fcFlipped
+        ? (w.ex || "Yana bir marta bosib orqaga qayting")
+        : "Tarjimasini ko‘rish uchun bosing";
+    }
+    function flipFlashcard() { fcFlipped = !fcFlipped; renderFlashcard(); }
+    function nextFlashcard() { fcIndex++; fcFlipped = false; renderFlashcard(); }
+    function speakCurrentFlashcard(btn) {
+      const w = state.words[fcIndex % state.words.length];
+      speakWord(w.en, btn);
+    }
+
+    // --- Quiz ---
+    function startQuiz() {
+      if (!state.isPro && state.hearts <= 0) {
+        showToast("Jonlar tugadi! Reklama ko‘ring yoki Pro oling ❤️");
+        return switchScreen('home');
+      }
+      quizQueue = [...state.words].sort(() => Math.random() - 0.5).slice(0, 5);
+      quizIndex = 0;
+      quizScore = 0;
+      switchScreen('quiz');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQueue[quizIndex];
+      document.getElementById('quizCounter').textContent = `Savol ${quizIndex + 1} / ${quizQueue.length}`;
+      document.getElementById('quizQuestionWord').textContent = q.en;
+
+      const wrongOptions = state.words
+        .filter(w => w.id !== q.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3)
+        .map(w => w.uz);
+
+      const options = [q.uz, ...wrongOptions].sort(() => Math.random() - 0.5);
+      document.getElementById('quizOptions').innerHTML = options.map(opt => `
+        <button class="quiz-option" onclick="answerQuiz(this, '${opt.replace(/'/g, "\\'")}', '${q.uz.replace(/'/g, "\\'")}')">${opt}</button>
+      `).join('');
+    }
+
+    function answerQuiz(btn, selected, correct) {
+      document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+      if (selected === correct) {
+        btn.classList.add('correct');
+        quizScore++;
+        state.xp += 10;
+        showToast("To‘g‘ri! +10 XP ⚡");
+      } else {
+        btn.classList.add('wrong');
+        if (!state.isPro) state.hearts = Math.max(0, state.hearts - 1);
+        showToast(`Xato! To‘g‘risi: ${correct}`);
+      }
+      saveState();
+
+      setTimeout(() => {
+        quizIndex++;
+        if (quizIndex < quizQueue.length) renderQuizQuestion();
+        else {
+          showToast(`Test tugadi! Natija: ${quizScore}/${quizQueue.length} 🎉`);
+          switchScreen('home');
+        }
+      }, 950);
+    }
+
+    function activatePro(plan) {
+      state.isPro = true;
+      state.hearts = 999;
+      saveState();
+      showToast(`EngUz Pro (${plan}) faollashtirildi! 👑`);
+      switchScreen('home');
+    }
+
+    // --- Init ---
+    applyTheme();
+    applyEmotionUI();
+    updateHeader();
+    renderLessons();
+    setTimeout(() => document.getElementById('splash').classList.add('hidden'), 1800);
+  </script>
+</body>
+</html>
