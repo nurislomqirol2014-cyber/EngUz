@@ -12,7 +12,6 @@
       --blue-dark: #1899d6;
       --purple: #7c3aed;
       --gold: #ffc800;
-      --danger: #ff4b4b;
       --bg: #eef5ff;
       --card: #ffffff;
       --text: #0f172a;
@@ -28,7 +27,7 @@
       min-height: 100vh;
     }
 
-    /* 2 SONIYALIK NEOBICHNIY KO'K SPLASH SCREEN */
+    /* 3 SONIYALIK KO'K NEOBICHNIY SPLASH + ANIMATSIYA */
     #splash {
       position: fixed;
       inset: 0;
@@ -43,6 +42,7 @@
       justify-content: center;
       z-index: 99999;
       opacity: 1;
+      overflow: hidden;
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
     #splash.hide {
@@ -50,58 +50,112 @@
       transform: scale(1.04);
       pointer-events: none;
     }
-    .splash-glass {
+
+    .splash-stage {
       position: relative;
-      padding: 36px 46px;
+      width: min(540px, 92vw);
+      height: 360px;
       border-radius: 32px;
       background: rgba(255, 255, 255, 0.14);
       border: 1.5px solid rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(16px);
-      box-shadow:
-        0 25px 70px rgba(2, 132, 199, 0.45),
-        inset 0 0 30px rgba(255, 255, 255, 0.14);
-      text-align: center;
+      box-shadow: 0 25px 70px rgba(2, 132, 199, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-    }
-    .splash-owl {
-      width: 118px;
-      height: 118px;
-      object-fit: contain;
-      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.35));
-      animation: splashFloat 1.8s ease-in-out infinite;
-    }
-    @keyframes splashFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-8px) scale(1.03); }
-    }
-    #splash h1 {
-      font-size: 48px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      text-shadow: 0 6px 24px rgba(15, 23, 42, 0.25);
-    }
-    #splash p { font-size: 15px; opacity: 0.95; font-weight: 600; }
-    .splash-bar {
-      width: 220px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
+      justify-content: center;
       overflow: hidden;
-      margin-top: 6px;
     }
-    .splash-bar > span {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #fde047, #4ade80, #38bdf8);
-      animation: splashLoad 2s linear forwards;
+
+    .splash-travel-banner {
+      position: absolute;
+      top: 22px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      opacity: 0;
+      transform: translateY(-20px) scale(0.9);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes splashLoad {
-      from { width: 0%; }
-      to { width: 100%; }
+    .splash-travel-banner.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.65);
+    }
+
+    .countdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .count-num {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .count-num.active {
+      transform: scale(1.12);
+      background: rgba(250, 204, 21, 0.28);
+      border-color: #fde047;
+    }
+
+    .fly-owl {
+      position: absolute;
+      width: 86px;
+      height: 86px;
+      object-fit: contain;
+      left: 50%;
+      top: 58%;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.35));
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+    }
+    .fly-owl.to-number {
+      left: calc(50% - 92px);
+      top: 58%;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .fly-owl.fly-away {
+      left: 88%;
+      top: 14%;
+      transform: translate(-50%, -50%) rotate(18deg) scale(0.85);
+      opacity: 0.7;
+    }
+    .fly-owl.to-travel {
+      left: 50%;
+      top: 24%;
+      transform: translate(-50%, -50%) scale(0.95);
+      opacity: 1;
+    }
+    .fly-owl.exit-top {
+      left: 50%;
+      top: -18%;
+      transform: translate(-50%, -50%) scale(0.75);
+      opacity: 0;
+    }
+
+    .splash-sub {
+      position: absolute;
+      bottom: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0.92;
     }
 
     /* TOP & BOTTOM OWL BARS */
@@ -110,7 +164,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 8px 16px;
@@ -169,218 +223,123 @@
       font-weight: 700;
       cursor: pointer;
       margin-bottom: 6px;
-      transition: 0.2s;
       text-align: left;
     }
-    .nav-btn:hover { background: #eff6ff; }
-    .nav-btn.active {
-      background: #dbeafe;
-      border-color: #60a5fa;
-      color: #1e40af;
-    }
-    .stats-row {
+    .nav-btn.active { background: #dbeafe; border-color: #60a5fa; color: #1e40af; }
+    .stats-row { display: flex; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; font-weight: 800; }
+    .stat-pill { flex: 1; text-align: center; padding: 6px 4px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
+
+    /* CENTER PATH + SAYOHAT HEADER */
+    .center-area { min-height: 540px; }
+    .travel-header {
       display: flex;
-      gap: 6px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 18px;
+      margin: 0 auto 14px;
+      width: fit-content;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+      transform: translateY(-24px);
+      opacity: 0;
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .stat-pill {
-      flex: 1;
-      text-align: center;
-      padding: 6px 4px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
+    .travel-header.landed {
+      transform: translateY(0);
+      opacity: 1;
     }
 
-    /* CENTER PATH */
-    .center-area { min-height: 540px; }
-    .path-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      padding: 12px 0 28px;
-    }
-    .lesson-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .path-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 12px 0 28px; }
+    .lesson-row { display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; }
     .lesson-node {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      border: none;
-      background: var(--primary);
-      box-shadow: 0 6px 0 var(--primary-dark);
-      color: #fff;
-      font-size: 22px;
-      font-weight: 900;
-      cursor: pointer;
+      width: 72px; height: 72px; border-radius: 50%; border: none;
+      background: var(--primary); box-shadow: 0 6px 0 var(--primary-dark);
+      color: #fff; font-size: 22px; font-weight: 900; cursor: pointer;
     }
-    .lesson-node.locked {
-      background: #475569;
-      box-shadow: 0 6px 0 #334155;
-      cursor: not-allowed;
-    }
+    .lesson-node.locked { background: #475569; box-shadow: 0 6px 0 #334155; cursor: not-allowed; }
     .lesson-label { text-align: center; font-size: 13px; font-weight: 700; color: #334155; margin-top: 6px; }
     .stars { text-align: center; font-size: 14px; color: var(--gold); margin-bottom: 4px; }
 
+    .landing-owl {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      transform: translateY(-240px);
+      opacity: 0;
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .landing-owl.landed {
+      transform: translateY(0);
+      opacity: 1;
+      animation: bounce 2.2s infinite ease-in-out;
+    }
+
     .duo-owl-box { display: flex; flex-direction: column; align-items: center; }
     .duo-speech {
-      background: #fff;
-      border: 2px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
-      white-space: nowrap;
+      background: #fff; border: 2px solid #bfdbfe; border-radius: 14px;
+      padding: 5px 10px; font-size: 12px; font-weight: 800; margin-bottom: 4px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12); white-space: nowrap;
     }
     .duo-owl { width: 80px; height: 80px; object-fit: contain; animation: bounce 2.2s infinite ease-in-out; }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-    /* NEOBICHNIY QUIZ (SAVOLLAR) DIZAYNI */
+    /* NEOBICHNIY QUIZ */
     .quiz-card {
-      position: relative;
-      border-radius: 26px;
-      padding: 24px;
-      background:
-        radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.18), transparent 45%),
-        linear-gradient(160deg, #0f172a 0%, #1e1b4b 60%, #172554 100%);
-      color: #f8fafc;
-      border: 1.5px solid rgba(125, 211, 252, 0.35);
+      border-radius: 26px; padding: 24px;
+      background: radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.18), transparent 45%), linear-gradient(160deg, #0f172a 0%, #1e1b4b 60%, #172554 100%);
+      color: #f8fafc; border: 1.5px solid rgba(125, 211, 252, 0.35);
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
     }
-    .quiz-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #7dd3fc;
-    }
-    .quiz-question {
-      font-size: 21px;
-      font-weight: 900;
-      line-height: 1.35;
-      margin-bottom: 16px;
-    }
+    .quiz-top { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 12px; font-weight: 800; color: #7dd3fc; }
+    .quiz-question { font-size: 21px; font-weight: 900; margin-bottom: 16px; }
     .option-btn {
-      width: 100%;
-      padding: 14px 16px;
-      margin-top: 10px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(148, 163, 184, 0.3);
-      background: rgba(255, 255, 255, 0.07);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.2s ease;
+      width: 100%; padding: 14px 16px; margin-top: 10px; border-radius: 16px;
+      border: 1.5px solid rgba(148, 163, 184, 0.3); background: rgba(255, 255, 255, 0.07);
+      color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; text-align: left;
     }
-    .option-btn:hover {
-      transform: translateX(4px);
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.18);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
-    }
-    .option-btn.correct {
-      border-color: #4ade80;
-      background: rgba(74, 222, 128, 0.22);
-    }
-    .option-btn.wrong {
-      border-color: #fb7185;
-      background: rgba(251, 113, 133, 0.22);
-    }
+    .option-btn:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.18); }
 
-    /* RIGHT DICTIONARY PANEL */
+    /* RIGHT DICTIONARY */
     .right-panel { position: sticky; top: 16px; }
     .dict-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .dict-owl { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
-    .search-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      font-size: 14px;
-      outline: none;
-    }
+    .search-input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: #f8fafc; font-size: 14px; }
     .emotion-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .emo-btn {
-      flex: 1;
-      min-width: 70px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .emo-btn { flex: 1; min-width: 70px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
     .emo-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
-    .dict-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      max-height: 360px;
-      overflow-y: auto;
-    }
-    .word-card {
-      border: 2px solid #84cc16;
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-      background: #fff;
-    }
+    .dict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-height: 360px; overflow-y: auto; }
+    .word-card { border: 2px solid #84cc16; border-radius: 14px; padding: 10px 8px; text-align: center; background: #fff; }
     .word-card .tr { font-size: 11px; color: var(--muted); }
     .word-card .uz { font-size: 12px; color: #059669; font-weight: 700; margin: 2px 0 6px; }
-    .speak-btn {
-      width: 30px; height: 30px; border-radius: 50%; border: none;
-      background: var(--blue); color: #fff; cursor: pointer;
-    }
-    .daily-word {
-      margin-top: 12px; padding: 12px; border-radius: 14px;
-      background: linear-gradient(135deg, #0284c7, #6366f1);
-      color: #fff; display: flex; align-items: center; justify-content: space-between;
-      font-size: 13px; font-weight: 700;
-    }
+    .speak-btn { width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--blue); color: #fff; cursor: pointer; }
+    .daily-word { margin-top: 12px; padding: 12px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #6366f1); color: #fff; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; }
 
     .hidden { display: none !important; }
-    .primary-btn {
-      padding: 10px 18px; border-radius: 12px; border: none;
-      background: var(--primary); color: #fff; font-weight: 800; cursor: pointer;
-      box-shadow: 0 4px 0 var(--primary-dark);
-    }
-    .flashcard {
-      border: 2px solid var(--blue); border-radius: 18px; padding: 40px 20px;
-      text-align: center; font-size: 26px; font-weight: 900; cursor: pointer;
-      background: #f8fafc; margin: 16px 0;
-    }
+    .primary-btn { padding: 10px 18px; border-radius: 12px; border: none; background: var(--primary); color: #fff; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 var(--primary-dark); }
+    .flashcard { border: 2px solid var(--blue); border-radius: 18px; padding: 40px 20px; text-align: center; font-size: 26px; font-weight: 900; cursor: pointer; background: #f8fafc; margin: 16px 0; }
 
-    @media (max-width: 980px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar, .right-panel { position: static; }
-    }
+    @media (max-width: 980px) { .app-shell { grid-template-columns: 1fr; } .sidebar, .right-panel { position: static; } }
   </style>
 </head>
 <body>
 
-  <!-- 2 SONIYALIK SPLASH SCREEN -->
+  <!-- 3 SONIYALIK SPLASH -->
   <div id="splash">
-    <div class="splash-glass">
-      <img src="boyqush-eski.png" alt="EngUz Boyqush" class="splash-owl" onerror="this.outerHTML='<div style=font-size:72px>🦉</div>'">
-      <h1>EngUz</h1>
-      <p>Emotsiyali ovoz • Aqlli lug'at • Testlar</p>
-      <div class="splash-bar"><span></span></div>
+    <div class="splash-stage">
+      <div class="splash-travel-banner" id="splashTravelBanner">🧭 Sayohat</div>
+
+      <img src="boyqush-eski.png" alt="Boyqush" class="fly-owl to-number" id="flyOwl" onerror="this.outerHTML='<div id=flyOwl class=fly-owl style=font-size:56px>🦉</div>'">
+
+      <div class="countdown-row">
+        <div class="count-num active" id="countNum">3</div>
+      </div>
+
+      <div class="splash-sub">EngUz • 3 soniyalik kirish</div>
     </div>
   </div>
 
@@ -398,7 +357,6 @@
       <button class="nav-btn" onclick="showTab('quiz', this)">📝 Mini-test</button>
       <button class="nav-btn" onclick="showTab('addword', this)">➕ So'z qo'shish</button>
       <button class="nav-btn" onclick="showTab('pro', this)">👑 Pro</button>
-
       <div class="stats-row">
         <div class="stat-pill">🔥 <span id="streakVal">5</span></div>
         <div class="stat-pill">⚡ <span id="xpVal">120</span></div>
@@ -408,7 +366,7 @@
 
     <main class="panel center-area">
       <section id="tab-lessons">
-        <h2 style="text-align:center; margin-bottom:10px;">O'quv yo'li</h2>
+        <div class="travel-header" id="travelHeader">🧭 Sayohat</div>
         <div class="path-wrap" id="lessonsList"></div>
       </section>
 
@@ -429,8 +387,8 @@
       <section id="tab-addword" class="hidden">
         <h2>➕ Shaxsiy so'z qo'shish</h2>
         <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
-          <input id="newEn" class="search-input" placeholder="Inglizcha so'z (masalan: Book)" />
-          <input id="newUz" class="search-input" placeholder="O'zbekcha tarjima (masalan: Kitob)" />
+          <input id="newEn" class="search-input" placeholder="Inglizcha so'z" />
+          <input id="newUz" class="search-input" placeholder="O'zbekcha tarjima" />
           <input id="newTr" class="search-input" placeholder="Transkripsiya (ixtiyoriy)" />
           <button class="primary-btn" onclick="addCustomWord()">Lug'atga saqlash</button>
           <p id="addMsg" style="font-size:13px; color:#059669; font-weight:700;"></p>
@@ -472,15 +430,46 @@
   </div>
 
   <script>
-    // 2 SONIYADA SPLASHNI YOPISH
-    function hideSplash() {
-      const s = document.getElementById('splash');
-      if (!s) return;
-      s.classList.add('hide');
-      setTimeout(() => { s.style.display = 'none'; }, 450);
-    }
-    setTimeout(hideSplash, 2000);
-    window.addEventListener('error', hideSplash);
+    // 3 SONIYALIK KETMA-KETLIK
+    const countNum = document.getElementById('countNum');
+    const flyOwl = document.getElementById('flyOwl');
+    const splashTravelBanner = document.getElementById('splashTravelBanner');
+    const splash = document.getElementById('splash');
+
+    // 0s: 3 + boyqush son oldida
+    setTimeout(() => {
+      countNum.textContent = '2';
+      flyOwl.className = 'fly-owl fly-away';
+      splashTravelBanner.classList.add('show');
+    }, 950);
+
+    // ~1.9s: 1 + boyqush "Sayohat" oldiga uchib boradi
+    setTimeout(() => {
+      countNum.textContent = '1';
+      flyOwl.className = 'fly-owl to-travel';
+    }, 1900);
+
+    // ~2.65s: boyqush tepadan chiqib ketadi
+    setTimeout(() => {
+      flyOwl.className = 'fly-owl exit-top';
+    }, 2650);
+
+    // 3.0s: splash yopiladi -> Sayohat bosh ekranga chiqadi -> boyqush 1-dars oldiga qo'nadi
+    setTimeout(() => {
+      splash.classList.add('hide');
+      setTimeout(() => {
+        splash.style.display = 'none';
+        document.getElementById('travelHeader').classList.add('landed');
+        const landingOwl = document.getElementById('landingOwl');
+        if (landingOwl) {
+          setTimeout(() => landingOwl.classList.add('landed'), 140);
+        }
+      }, 450);
+    }, 3000);
+
+    window.addEventListener('error', () => {
+      if (splash) splash.style.display = 'none';
+    });
 
     const emotions = {
       normal:  { rate: 0.95, pitch: 1.0 },
@@ -539,11 +528,11 @@
     }
 
     const lessons = [
+      { id: 1, title: 'Kirish', stars: '★★★', locked: false, hasLandingOwl: true },
       { id: 9, title: 'Kiyim-kechak', stars: '★★☆', locked: false },
       { id: 10, title: 'Oila va Kasblar', stars: '★★★', locked: false },
       { id: 11, title: 'Vaqt va Sonlar', stars: '☆☆☆', locked: false, hasDuoOwl: true },
-      { id: 12, title: 'Sayohat', stars: '', locked: true },
-      { id: 13, title: 'Taomlar', stars: '', locked: true }
+      { id: 12, title: 'Sayohat', stars: '', locked: true }
     ];
 
     function renderLessons() {
@@ -552,7 +541,8 @@
         <div>
           <div class="stars">${l.stars}</div>
           <div class="lesson-row">
-            <button class="lesson-node ${l.locked ? 'locked' : ''}" onclick="${l.locked ? '' : `startLesson(${l.id})`}">${l.locked ? '🔒' : l.id}</button>
+            ${l.hasLandingOwl ? `<img src="boyqush-eski.png" alt="Boyqush" class="landing-owl" id="landingOwl" onerror="this.outerHTML='🦉'">` : ''}
+            <button class="lesson-node ${l.locked ? 'locked' : ''}" onclick="${l.locked ? '' : 'startLesson()'}">${l.locked ? '🔒' : l.id}</button>
             ${l.hasDuoOwl ? `
               <div class="duo-owl-box">
                 <div class="duo-speech">Keling, o'rganamiz!</div>
@@ -566,8 +556,7 @@
     }
 
     function startLesson() {
-      xp += 10;
-      updateStats();
+      xp += 10; updateStats();
       showTab('quiz', document.querySelectorAll('.nav-btn')[2]);
     }
 
@@ -580,16 +569,8 @@
     }
 
     let cardIndex = 0, showingUz = false;
-    function flipCard() {
-      showingUz = !showingUz;
-      const w = words[cardIndex];
-      document.getElementById('flashcardBox').textContent = showingUz ? w.uz : w.en;
-    }
-    function nextCard() {
-      cardIndex = (cardIndex + 1) % words.length;
-      showingUz = false;
-      document.getElementById('flashcardBox').textContent = words[cardIndex].en;
-    }
+    function flipCard() { showingUz = !showingUz; const w = words[cardIndex]; document.getElementById('flashcardBox').textContent = showingUz ? w.uz : w.en; }
+    function nextCard() { cardIndex = (cardIndex + 1) % words.length; showingUz = false; document.getElementById('flashcardBox').textContent = words[cardIndex].en; }
 
     let quizIndex = 0;
     function renderQuiz() {
@@ -598,10 +579,7 @@
       const options = [target.uz, ...words.filter(w => w.uz !== target.uz).slice(0, 2).map(w => w.uz)].sort(() => Math.random() - 0.5);
       box.innerHTML = `
         <div class="quiz-card">
-          <div class="quiz-top">
-            <span>SAVOL #${(quizIndex % words.length) + 1}</span>
-            <span>+15 XP</span>
-          </div>
+          <div class="quiz-top"><span>SAVOL #${(quizIndex % words.length) + 1}</span><span>+15 XP</span></div>
           <div class="quiz-question">"${target.en}" so'zining tarjimasi qaysi?</div>
           ${options.map(o => `<button class="option-btn" onclick="checkQuiz(this, '${o.replace(/'/g, "\\'")}', '${target.uz.replace(/'/g, "\\'")}')">${o}</button>`).join('')}
           <p id="quizFeedback" style="margin-top:14px; font-weight:800;"></p>
@@ -611,17 +589,11 @@
     function checkQuiz(btn, picked, correct) {
       const fb = document.getElementById('quizFeedback');
       if (picked === correct) {
-        btn.classList.add('correct');
-        fb.style.color = '#4ade80';
-        fb.textContent = "To‘g‘ri! +15 XP 🎉";
-        xp += 15; quizIndex++; updateStats();
-        setTimeout(renderQuiz, 900);
+        fb.style.color = '#4ade80'; fb.textContent = "To‘g‘ri! +15 XP 🎉";
+        xp += 15; quizIndex++; updateStats(); setTimeout(renderQuiz, 900);
       } else {
-        btn.classList.add('wrong');
-        fb.style.color = '#fb7185';
-        fb.textContent = `Noto‘g‘ri. To‘g‘ri javob: ${correct}`;
-        if (hearts > 0) hearts--;
-        updateStats();
+        fb.style.color = '#fb7185'; fb.textContent = `Noto‘g‘ri. To‘g‘ri javob: ${correct}`;
+        if (hearts > 0) hearts--; updateStats();
       }
     }
 
